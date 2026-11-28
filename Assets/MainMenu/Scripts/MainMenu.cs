@@ -57,9 +57,12 @@ public class MainMenu : MonoBehaviour
         PlayClick();
 
         PlayerStats.cipherPagesCollected = 0;
-        PlayerStats.hasCrescentMoon = false;
+        PlayerStats.hasMoon = false;
+        PlayerStats.hasSun = false;
         PlayerStats.hasTriangle = false;
         PlayerStats.hasLibraryPermit = false;
+        StartScreen.levelStarted = false;
+        Level5Manager.introSeen = false;
 
         StopAllCoroutines();
         StartCoroutine(StartGame());

@@ -5,7 +5,7 @@ public class CipherPage : MonoBehaviour
 {
     public GameObject inspectionPanel;
     public GameObject inspectPrompt;
-    public TMP_Text promptText;
+    public TextMeshProUGUI promptText;
     public Sprite pageSprite;
     public AudioClip pageSound;
 

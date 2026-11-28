@@ -9,7 +9,7 @@ public class EscapeSequence : MonoBehaviour
     public BookMechanism bookMechanism;
     public float escapeTime = 10f;
 
-    public TMP_Text timerText;
+    public TextMeshProUGUI timerText;
     public GameObject timerPanel;
     public Image alarmGlow;
     public float glowSpeed = 0.95f;

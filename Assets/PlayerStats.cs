@@ -19,15 +19,16 @@ public class PlayerStats : MonoBehaviour
 
     public static bool hasTriangle = false; //Triangle Symbol from level 2, needed in level 5
     public static bool hasLibraryPermit = false; //needed to enter the library (level 3)
+    public static bool hasMoon = false; //Crescent Moon Symbol from level 3, needed in level 5
+    public static bool hasSun = false; //Sun Symbol from level 4, needed in level 5
 
     // Level 3 collectibles. STATIC so their values stay with us (Lab 7)
     public static int cipherPagesCollected = 0;
-    public static bool hasCrescentMoon = false;
 
     public static int lastLevel = 1;
 
     // Level 3 HUD (Lab 8): drag the PageCount text and the MoonIcon image here
-    public TMP_Text pageCounter;
+    public TextMeshProUGUI pageCounter;
     public Image moonIcon;
 
     // Start is called before the first frame update
@@ -57,7 +58,7 @@ public class PlayerStats : MonoBehaviour
         }
         if (moonIcon != null)
         {
-            if (hasCrescentMoon == true)
+            if (hasMoon == true)
                 moonIcon.color = Color.white; //collected: full color
             else
                 moonIcon.color = new Color(0.3f, 0.35f, 0.5f, 0.35f); //not collected yet: dark and faded

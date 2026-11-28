@@ -61,7 +61,7 @@ public class FallingBooksTrap : MonoBehaviour
             if (i < bookSprites.Length)
                 book.GetComponent<SpriteRenderer>().sprite = bookSprites[i];
 
-            book.GetComponent<FallingBook>().landingDust = landingDust;
+            book.GetComponent<LibraryFallingBook>().landingDust = landingDust;
 
             yield return new WaitForSeconds(timeBetweenBooks);
         }

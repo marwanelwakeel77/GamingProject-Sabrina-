@@ -6,8 +6,8 @@ using TMPro;
 public class BookMechanism : MonoBehaviour
 {
     public GameObject interactionPrompt;
-    public TMP_Text messageText;
-    public TMP_Text promptText;
+    public TextMeshProUGUI messageText;
+    public TextMeshProUGUI promptText;
 
     public BookShelfInspectionUI shelfUI;
     public SecretPassage secretPassage;

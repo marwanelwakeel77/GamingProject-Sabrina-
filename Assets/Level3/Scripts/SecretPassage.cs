@@ -10,7 +10,7 @@ public class SecretPassage : MonoBehaviour
     public BoxCollider2D entryTrigger;
 
     public GameObject interactionPrompt;
-    public TMP_Text promptText;
+    public TextMeshProUGUI promptText;
 
     public CameraFollow cameraFollow;
     public Transform cameraFocus;

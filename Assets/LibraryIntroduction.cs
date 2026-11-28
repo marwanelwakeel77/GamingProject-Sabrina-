@@ -5,7 +5,7 @@ using TMPro;
 public class LibraryIntroduction : MonoBehaviour
 {
     public GameObject introPanel;
-    public TMP_Text introText;
+    public TextMeshProUGUI introText;
     public GameObject startButton;
 
     public float typingSpeed = 0.04f;

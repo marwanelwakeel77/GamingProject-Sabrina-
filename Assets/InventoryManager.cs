@@ -14,6 +14,7 @@ public class InventoryManager : MonoBehaviour
     public GameObject moonIcon;   //Crescent Moon (level 3)
 
     private int itemCount = 0; //how many items the player collected
+    private List<GameObject> items = new List<GameObject>(); //the icons in the slots, in order
     private bool inventoryOpen = false;
 
     void Start()
@@ -29,7 +30,7 @@ public class InventoryManager : MonoBehaviour
         //put back the items Alex already collected in the earlier levels
         if (PlayerStats.hasTriangle == true && triangleIcon != null)
             AddItem(triangleIcon);
-        if (PlayerStats.hasCrescentMoon == true && moonIcon != null)
+        if (PlayerStats.hasMoon == true && moonIcon != null)
             AddItem(moonIcon);
     }
 
@@ -52,31 +53,27 @@ public class InventoryManager : MonoBehaviour
     //puts the icon of the collected item in the next empty slot
     public void AddItem(GameObject icon)
     {
+        if (items.Contains(icon)) return; //the same item is never added twice
         if (itemCount < slots.Length)
         {
             icon.transform.SetParent(slots[itemCount], false);
             icon.SetActive(true);
+            items.Add(icon);
             itemCount++;
         }
     }
 
-    //takes an item out of the inventory (level 3: the guard takes the cipher pages back)
+    //takes an item out of the inventory and moves the other items to fill the gap
+    //(level 3: the guard takes the cipher pages back, level 5: a symbol is put in Sabrina's device)
     public void RemoveItem(GameObject icon)
     {
-        if (icon.activeSelf == false)
-            return; //this item is not in the inventory
-
+        if (items.Contains(icon) == false) return;
+        items.Remove(icon);
         icon.SetActive(false);
-
-        //move the items that are left back next to each other, starting from the first slot
-        itemCount = 0;
-        for (int i = 0; i < itemIcons.Length; i++)
+        itemCount = items.Count;
+        for (int i = 0; i < items.Count; i++)
         {
-            if (itemIcons[i].activeSelf == true)
-            {
-                itemIcons[i].transform.SetParent(slots[itemCount], false);
-                itemCount++;
-            }
+            items[i].transform.SetParent(slots[i], false);
         }
     }
 }

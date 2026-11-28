@@ -5,8 +5,8 @@ using TMPro;
 public class CipherInspectionController : MonoBehaviour
 {
     public Image pageImage;
-    public TMP_Text titleText;
-    public TMP_Text counterText;
+    public TextMeshProUGUI titleText;
+    public TextMeshProUGUI counterText;
 
     private CipherPage currentPage;
 

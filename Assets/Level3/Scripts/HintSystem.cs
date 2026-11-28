@@ -5,8 +5,8 @@ using TMPro;
 public class HintSystem : MonoBehaviour
 {
     public GameObject hintPanel;
-    public TMP_Text hintText;
-    public TMP_Text footerText;
+    public TextMeshProUGUI hintText;
+    public TextMeshProUGUI footerText;
     public GameObject closeButton;
     public float typingSpeed = 0.02f;
 
@@ -62,7 +62,7 @@ public class HintSystem : MonoBehaviour
         if (bookMechanism.IsActivated())
         {
             footerText.text = "F to close";
-            if (PlayerStats.hasCrescentMoon == false)
+            if (PlayerStats.hasMoon == false)
                 return solvedHint + "\n\n" + moonHint;
             return solvedHint;
         }

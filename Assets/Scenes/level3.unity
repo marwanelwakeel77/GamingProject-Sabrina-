@@ -14295,7 +14295,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeY:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -14348,7 +14348,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeZ:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -20193,7 +20193,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeY:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -20246,7 +20246,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeZ:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -35267,7 +35267,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeY:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -35320,7 +35320,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeZ:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -44200,7 +44200,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1145977503}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de6d4605a46a4432f8e4e284666ad376, type: 3}
+  m_Script: {fileID: 11500000, guid: fa0b0fed1bdc856469350ecb3401d0bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   musicSource: {fileID: 1145977506}
@@ -45830,7 +45830,6 @@ GameObject:
   - component: {fileID: 1212128492}
   - component: {fileID: 1212128491}
   - component: {fileID: 1212128495}
-  - component: {fileID: 1212128494}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -45873,7 +45872,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 4.854728
+  orthographic size: 3.5
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -45897,30 +45896,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1212128490}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalPosition: {x: -3.8577776, y: -1.3499999, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1212128494
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1212128490}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa1706058c01094468ec3c1d7bc165e2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Cam: {fileID: 1212128492}
-  ZoomSpeed: 3
-  minZoom: 3
-  maxZoom: 6
-  scrollAmount: 1
 --- !u!114 &1212128495
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45935,13 +45917,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Target: {fileID: 1452450376}
   Cameraspeed: 6
-  minX: -7
-  maxX: 34.8
-  minY: 0
-  maxY: 4.8
+  minX: -10.08
+  maxX: 10
+  minY: -4.85
+  maxY: 4.64
   clampToLevelBounds: 1
-  levelBoundsMin: {x: -10.9, y: -6.1}
-  levelBoundsMax: {x: 10.2, y: 5.15}
+  levelBoundsMin: {x: -10.08, y: -4.85}
+  levelBoundsMax: {x: 10, y: 4.64}
 --- !u!1 &1217291021 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1097522038687581784, guid: ec5e41e74a84349d98edf98267e67071, type: 3}
@@ -55350,6 +55332,7 @@ MonoBehaviour:
   respawnSound: {fileID: 0}
   restartLevel: 0
   levelName: level 0
+  clearLevel2Items: 1
   cipherPages:
   - {fileID: 265465469}
   - {fileID: 1681178638}
@@ -62101,7 +62084,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeY:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -62154,7 +62137,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeZ:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -83020,7 +83003,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeY:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -83073,7 +83056,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeZ:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:

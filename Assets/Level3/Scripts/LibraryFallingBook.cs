@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class FallingBook : EnemyController
+public class LibraryFallingBook : EnemyController
 {
     public float minPush = 0.4f;
     public float maxPush = 1.2f;

@@ -12,7 +12,7 @@ public class CrescentMoonCollectible : MonoBehaviour
     public float hiddenAlpha = 0.15f;
     public GameObject[] glowObjects;
     public GameObject prompt;
-    public TMP_Text promptText;
+    public TextMeshProUGUI promptText;
     public AudioClip revealSound;
 
     private bool revealed = false;
@@ -109,7 +109,7 @@ public class CrescentMoonCollectible : MonoBehaviour
         if (collected) return;
         collected = true;
 
-        PlayerStats.hasCrescentMoon = true;
+        PlayerStats.hasMoon = true;
 
         if (AudioManager.Instance != null)
             AudioManager.Instance.PlayMusicSFX(moonSound);

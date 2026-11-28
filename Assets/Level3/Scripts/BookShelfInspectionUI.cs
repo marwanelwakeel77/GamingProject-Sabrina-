@@ -13,7 +13,7 @@ public class BookShelfInspectionUI : MonoBehaviour
     public Sprite pulledBookSprite;
     public RectTransform selectionGlow;
 
-    public TMP_Text messageText;
+    public TextMeshProUGUI messageText;
     public GameObject chooseText;
 
     public GameObject[] cipherPages;

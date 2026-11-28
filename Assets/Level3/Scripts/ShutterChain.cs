@@ -14,7 +14,7 @@ public class ShutterChain : MonoBehaviour
     public CrescentMoonCollectible moon;
 
     public GameObject prompt;
-    public TMP_Text promptText;
+    public TextMeshProUGUI promptText;
 
     public AudioClip chainSound;
     public AudioClip shuttersSound;
