@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 
 public class SafeKeypad : MonoBehaviour
@@ -20,11 +21,19 @@ public class SafeKeypad : MonoBehaviour
     public AudioClip correctSound; //the safe opens
     public AudioClip pickupSound; //taking the Library Permit
 
-    private int count = 0; //how many numbers are written
+    public Sprite emptySlot; //the dark box (entered slot)
+    public Sprite selectedSlot; //the orange box, shows which box the next number goes in (number slot)
+
+    //the number keys on top of the keyboard and on the number pad, from 0 to 9
+    private KeyCode[] topKeys = { KeyCode.Alpha0, KeyCode.Alpha1, KeyCode.Alpha2, KeyCode.Alpha3, KeyCode.Alpha4, KeyCode.Alpha5, KeyCode.Alpha6, KeyCode.Alpha7, KeyCode.Alpha8, KeyCode.Alpha9 };
+    private KeyCode[] padKeys = { KeyCode.Keypad0, KeyCode.Keypad1, KeyCode.Keypad2, KeyCode.Keypad3, KeyCode.Keypad4, KeyCode.Keypad5, KeyCode.Keypad6, KeyCode.Keypad7, KeyCode.Keypad8, KeyCode.Keypad9 };
+
+    private int selected = 0; //the box the next number is written in
     private bool playerNear = false;
     private bool keypadOpen = false;
     private bool safeOpen = false;
     private bool permitTaken = false;
+    private bool permitReady = false; //the permit can be collected a little after the safe opens
     private Animator anim;
     private Rigidbody2D playerRB;
 
@@ -57,15 +66,49 @@ public class SafeKeypad : MonoBehaviour
                     OpenKeypad();
                 }
             }
-            else if (permitTaken == false)
+            else if (permitTaken == false && permitReady == true)
             {
                 TakePermit();
             }
         }
 
-        if (keypadOpen == true && Input.GetKeyDown(KeyCode.Escape))
+        if (keypadOpen == true)
         {
-            CloseKeypad();
+            //typing the passcode with the keyboard
+            for (int i = 0; i < 10; i++)
+            {
+                if (Input.GetKeyDown(topKeys[i]) || Input.GetKeyDown(padKeys[i]))
+                {
+                    PressNumber(i);
+                }
+            }
+
+            //the arrows move between the boxes
+            if (Input.GetKeyDown(KeyCode.RightArrow) && selected < numberSlots.Length - 1)
+            {
+                selected++;
+                ShowSelectedSlot();
+            }
+            if (Input.GetKeyDown(KeyCode.LeftArrow) && selected > 0)
+            {
+                selected--;
+                ShowSelectedSlot();
+            }
+
+            if (Input.GetKeyDown(KeyCode.Backspace))
+            {
+                RemoveLastNumber();
+            }
+
+            if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
+            {
+                CheckCode();
+            }
+
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                CloseKeypad();
+            }
         }
     }
 
@@ -97,44 +140,67 @@ public class SafeKeypad : MonoBehaviour
             {
                 interactText.SetActive(true);
             }
-            else if (permitTaken == false)
+            else if (permitTaken == false && permitReady == true)
             {
                 collectText.SetActive(true);
             }
         }
     }
 
-    //linked to the number buttons (0-9): writes the number in the next empty box
+    //linked to the number buttons (0-9), and called by the number keys: writes the number in the selected box
     public void PressNumber(int number)
     {
-        if (count < numberSlots.Length)
+        AudioManager.Instance.PlayMusicSFX(keypadSound);
+        numberSlots[selected].text = "" + number;
+        wrongText.gameObject.SetActive(false);
+
+        //then the next box is selected
+        if (selected < numberSlots.Length - 1)
         {
-            AudioManager.Instance.PlayMusicSFX(keypadSound);
-            numberSlots[count].text = "" + number;
-            count++;
-            wrongText.gameObject.SetActive(false);
+            selected++;
         }
+        ShowSelectedSlot();
     }
 
-    //linked to the X at the bottom: removes the last number
+    //linked to the X at the bottom, and called by Backspace: removes a number
     public void RemoveLastNumber()
     {
-        if (count > 0)
+        AudioManager.Instance.PlayMusicSFX(keypadSound);
+
+        //if the selected box is empty, go back to the box before it
+        if (numberSlots[selected].text == "" && selected > 0)
         {
-            AudioManager.Instance.PlayMusicSFX(keypadSound);
-            count--;
-            numberSlots[count].text = "";
+            selected--;
+        }
+        numberSlots[selected].text = "";
+        ShowSelectedSlot();
+    }
+
+    //the selected box is orange, the others are dark (changing the sprite like the brick in lab 5)
+    void ShowSelectedSlot()
+    {
+        for (int i = 0; i < numberSlots.Length; i++)
+        {
+            if (i == selected)
+            {
+                numberSlots[i].GetComponent<Image>().sprite = selectedSlot;
+            }
+            else
+            {
+                numberSlots[i].GetComponent<Image>().sprite = emptySlot;
+            }
         }
     }
 
     //empties all the boxes
     void ClearCode()
     {
-        count = 0;
+        selected = 0;
         for (int i = 0; i < numberSlots.Length; i++)
         {
             numberSlots[i].text = "";
         }
+        ShowSelectedSlot();
     }
 
     //linked to the correct sign: checks the passcode
@@ -142,7 +208,7 @@ public class SafeKeypad : MonoBehaviour
     {
         //put the written numbers together, from left to right
         string code = "";
-        for (int i = 0; i < count; i++)
+        for (int i = 0; i < numberSlots.Length; i++)
         {
             code = code + numberSlots[i].text;
         }
@@ -152,8 +218,13 @@ public class SafeKeypad : MonoBehaviour
             safeOpen = true;
             AudioManager.Instance.PlayMusicSFX(correctSound);
             anim.SetBool("IsOpen", true); //plays the open animation of the safe
-            CloseKeypad();
+
+            //close the keypad without showing "Press E To Collect" yet
+            keypadOpen = false;
+            keypadPanel.SetActive(false);
+            playerRB.constraints = RigidbodyConstraints2D.FreezeRotation;
             FindObjectOfType<HintText>().ShowHint("Safe opened");
+            StartCoroutine(PermitAfterDelay());
         }
         else
         {
@@ -161,6 +232,23 @@ public class SafeKeypad : MonoBehaviour
             AudioManager.Instance.PlayMusicSFX(wrongSound);
             wrongText.gameObject.SetActive(true); //the red text appears
         }
+    }
+
+    //waits until the "Safe opened" message is read, then the player can collect the permit (like the delays in lab 9)
+    IEnumerator PermitAfterDelay()
+    {
+        //wait until the "Safe opened" message is gone from the screen
+        HintText hint = FindObjectOfType<HintText>();
+        yield return new WaitForSeconds(0.5f);
+        while (hint.hintBox.activeSelf == true)
+        {
+            yield return new WaitForSeconds(0.1f);
+        }
+
+        //then a short pause before "Press E To Collect"
+        yield return new WaitForSeconds(0.7f);
+        permitReady = true;
+        ShowPressE();
     }
 
     void TakePermit()

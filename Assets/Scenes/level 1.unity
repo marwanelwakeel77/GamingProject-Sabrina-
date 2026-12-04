@@ -1268,6 +1268,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Cam: {fileID: 0}
   ZoomSpeed: 3
+  minZoom: 3
+  maxZoom: 6
+  scrollAmount: 1
 --- !u!1 &521672178
 GameObject:
   m_ObjectHideFlags: 0
@@ -1298,6 +1301,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8aa67b7c84e89ea498a31eb903998adf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  deathSound: {fileID: 0}
 --- !u!61 &521672180
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1564,6 +1568,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CurrentCheckpoint: {fileID: 1997991849}
+  respawnSound: {fileID: 0}
+  restartLevel: 0
+  levelName: level 0
+  clearLevel2Items: 1
 --- !u!4 &561632154
 Transform:
   m_ObjectHideFlags: 0
@@ -1609,6 +1617,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8aa67b7c84e89ea498a31eb903998adf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  deathSound: {fileID: 0}
 --- !u!61 &563774165
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4316,6 +4325,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8aa67b7c84e89ea498a31eb903998adf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  deathSound: {fileID: 0}
 --- !u!61 &1757034339
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4443,7 +4453,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1780189628
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4852,6 +4862,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8aa67b7c84e89ea498a31eb903998adf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  deathSound: {fileID: 0}
 --- !u!61 &1915122576
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4981,7 +4992,7 @@ Transform:
   m_GameObject: {fileID: 1916013315}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -18.95, y: -2.76, z: 0}
-  m_LocalScale: {x: 0.43280998, y: 0.38502827, z: 1}
+  m_LocalScale: {x: 0.779, y: 0.38502827, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1615555674}
@@ -5010,6 +5021,7 @@ MonoBehaviour:
   whatIsGround:
     serializedVersion: 2
     m_Bits: 8
+  canJump: 1
 --- !u!61 &1916013320
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5071,6 +5083,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 3
   lives: 3
+  healthBar: {fileID: 0}
   isImmune: 0
   immunityTime: 0
   immunityDuration: 1.5

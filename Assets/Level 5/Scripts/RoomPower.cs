@@ -44,14 +44,14 @@ public class RoomPower : MonoBehaviour
         float t = 0f;
         while (t < 1f)
         {
-            t = t + Time.deltaTime / 1.4f;
+            t = t + 0.02f / 1.4f;
             darkness.color = new Color(0, 0, 0, Mathf.Lerp(0.3f, litAlpha, t));
             flash.color = new Color(1f, 0.85f, 0.6f, Mathf.Lerp(0.5f, 0f, t));
             for (int i = 0; i < glowingThings.Length; i++)
             {
                 glowingThings[i].color = Color.Lerp(dimColor, Color.white, t);
             }
-            yield return null;
+            yield return new WaitForSeconds(0.02f);
         }
 
         for (int i = 0; i < lightEffects.Length; i++)

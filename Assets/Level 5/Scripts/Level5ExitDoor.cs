@@ -47,9 +47,9 @@ public class Level5ExitDoor : MonoBehaviour
         float t = 0f;
         while (t < 1f)
         {
-            t = t + Time.deltaTime / 1.2f;
+            t = t + 0.02f / 1.2f;
             doorLight.color = new Color(c.r, c.g, c.b, Mathf.Lerp(0f, 1f, t));
-            yield return null;
+            yield return new WaitForSeconds(0.02f);
         }
 
         doorBlock.SetActive(false);

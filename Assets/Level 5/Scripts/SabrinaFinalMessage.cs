@@ -54,10 +54,12 @@ public class SabrinaFinalMessage : MonoBehaviour
     {
         Level5Manager.Instance.FreezePlayer();
         Level5Manager.Instance.HidePrompt();
-        yield return StartCoroutine(Level5Manager.Instance.FadeToBlack());
+        StartCoroutine(Level5Manager.Instance.FadeToBlack());
+        yield return new WaitForSeconds(0.8f);
         messageScreen.SetActive(true);
         AudioManager.Instance.PlayMusic(messageMusic); //like lab 7
-        yield return StartCoroutine(Level5Manager.Instance.FadeFromBlack());
+        StartCoroutine(Level5Manager.Instance.FadeFromBlack());
+        yield return new WaitForSeconds(0.8f);
 
         typing = true;
         foreach (char letter in title.ToCharArray()) //like TypeDialogue() in lab 9
@@ -109,10 +111,12 @@ public class SabrinaFinalMessage : MonoBehaviour
     {
         Level5Manager.Instance.PlaySound(continueSound);
         continueButton.SetActive(false);
-        yield return StartCoroutine(Level5Manager.Instance.FadeToBlack());
+        StartCoroutine(Level5Manager.Instance.FadeToBlack());
+        yield return new WaitForSeconds(0.8f);
         messageScreen.SetActive(false);
         AudioManager.Instance.PlayMusic(levelMusic);
-        yield return StartCoroutine(Level5Manager.Instance.FadeFromBlack());
+        StartCoroutine(Level5Manager.Instance.FadeFromBlack());
+        yield return new WaitForSeconds(0.8f);
 
         Level5Manager.Instance.OnFinalMessageDone();
         Level5Manager.Instance.UnfreezePlayer();

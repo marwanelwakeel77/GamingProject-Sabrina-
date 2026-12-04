@@ -259,10 +259,10 @@ public class SabrinaDevice : MonoBehaviour
         float t = 0f;
         while (t < 1f)
         {
-            t = t + Time.deltaTime / 0.3f;
+            t = t + 0.02f / 0.3f;
             float size = Mathf.Lerp(1.6f, 1f, t);
             symbol.localScale = new Vector3(size, size, 1);
-            yield return null;
+            yield return new WaitForSeconds(0.02f);
         }
     }
 
@@ -295,9 +295,9 @@ public class SabrinaDevice : MonoBehaviour
             float t = 0f;
             while (t < 1f)
             {
-                t = t + Time.deltaTime / 0.5f;
+                t = t + 0.02f / 0.5f;
                 symbolLights[i].color = new Color(c.r, c.g, c.b, Mathf.Lerp(0f, 1f, t));
-                yield return null;
+                yield return new WaitForSeconds(0.02f);
             }
         }
 
@@ -307,10 +307,10 @@ public class SabrinaDevice : MonoBehaviour
         float f = 0f;
         while (f < 1f)
         {
-            f = f + Time.deltaTime / 1.2f;
+            f = f + 0.02f / 1.2f;
             coreGlow.color = new Color(core.r, core.g, core.b, Mathf.Lerp(0f, 1f, f));
             flash.color = new Color(1f, 0.55f, 0.45f, Mathf.Lerp(0.6f, 0f, f));
-            yield return null;
+            yield return new WaitForSeconds(0.02f);
         }
 
         Level5Manager.Instance.ShowHint("Sabrina's device is activated!");

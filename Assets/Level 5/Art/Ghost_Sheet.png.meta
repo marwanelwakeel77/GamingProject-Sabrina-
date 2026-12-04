@@ -745,7 +745,7 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Ghost_Drift_6: 9156714274227794704
+      Ghost_Death_2: 2824630610154094209
       Ghost_Drift_0: 1909351534034053396
       Ghost_Float_1: -3303796310871766520
       Ghost_Attack_6: -3414736500038189804
@@ -773,7 +773,7 @@ TextureImporter:
       Ghost_Float_0: -1114739367769242326
       Ghost_Float_6: 2752392877327216653
       Ghost_Attack_7: -5344383324327347873
-      Ghost_Death_2: 2824630610154094209
+      Ghost_Drift_6: 9156714274227794704
       Ghost_Drift_5: -2007262568455029534
   spritePackingTag: 
   pSDRemoveMatte: 0

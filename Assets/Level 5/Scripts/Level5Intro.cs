@@ -47,7 +47,8 @@ public class Level5Intro : MonoBehaviour
     IEnumerator TypeIntro()
     {
         startScreen.SetActive(true);
-        yield return StartCoroutine(Level5Manager.Instance.FadeFromBlack());
+        StartCoroutine(Level5Manager.Instance.FadeFromBlack());
+        yield return new WaitForSeconds(0.8f);
 
         typing = true;
         foreach (char letter in title.ToCharArray()) //like TypeDialogue() in lab 9
@@ -97,10 +98,12 @@ public class Level5Intro : MonoBehaviour
     IEnumerator Continue()
     {
         Level5Manager.Instance.PlaySound(continueSound);
-        yield return StartCoroutine(Level5Manager.Instance.FadeToBlack());
+        StartCoroutine(Level5Manager.Instance.FadeToBlack());
+        yield return new WaitForSeconds(0.8f);
         startScreen.SetActive(false);
         Level5Manager.introSeen = true;
-        yield return StartCoroutine(Level5Manager.Instance.FadeFromBlack());
+        StartCoroutine(Level5Manager.Instance.FadeFromBlack());
+        yield return new WaitForSeconds(0.8f);
         Level5Manager.Instance.UnfreezePlayer();
         Level5Manager.Instance.ShowHint("Explore the room. Find a way to restore the power.");
     }
