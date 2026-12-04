@@ -41179,7 +41179,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: -0.49637046}
+  m_Offset: {x: 0, y: -0.8171388}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -41190,7 +41190,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 21.72, y: 2.676923}
+  m_Size: {x: 21.72, y: 2.0353863}
   m_EdgeRadius: 0
 --- !u!1 &990409302
 GameObject:
@@ -41232,7 +41232,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1678.7, y: -24}
+  m_AnchoredPosition: {x: 1372.2, y: -24}
   m_SizeDelta: {x: 400, y: 133}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &990409305
@@ -55387,7 +55387,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 95, y: -6}
+  m_AnchoredPosition: {x: 93, y: 0.000015258789}
   m_SizeDelta: {x: 64, y: 64}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1603887643
@@ -71862,7 +71862,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: -0.5705246}
+  m_Offset: {x: 0, y: -0.734051}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -71873,7 +71873,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 21.72, y: 2.0287242}
+  m_Size: {x: 21.72, y: 1.7016714}
   m_EdgeRadius: 0
 --- !u!212 &1727913965
 SpriteRenderer:
