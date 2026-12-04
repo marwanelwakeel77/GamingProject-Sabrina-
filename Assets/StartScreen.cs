@@ -1,147 +1,232 @@
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
-//put this on the Level Manager. The button on the start screen calls StartLevel() (like the buttons in lab 8)
+// Put this on the Level Manager.
+// The Explore button calls StartLevel().
 public class StartScreen : MonoBehaviour
 {
-    public GameObject startScreen; //Canvas > Start Screen
-    public TextMeshProUGUI titleText; //"Alex... welcome to Level 2."
-    public TextMeshProUGUI storyText; //the story under the title
-    public GameObject exploreButton; //the "Click on ... To Explore" button
-    public TextMeshProUGUI buttonText; //the text on the button
-    public float typingSpeed = 0.02f;
-    public GameObject ball; //the ball waits until the player starts the level
-    public Animator entranceDoor; //alex comes from level 1 through this door, then it closes behind him
+    public GameObject startScreen;
+    public TextMeshProUGUI titleText;
+    public TextMeshProUGUI storyText;
+    public GameObject exploreButton;
+    public TextMeshProUGUI buttonText;
 
-    //static so the start screen does not appear again when the level restarts after alex dies (like the statics in lab 7)
+    public float typingSpeed = 0.08f;
+
+    public GameObject ball;
+    public Animator entranceDoor;
+
+    // Typing sound
+    public AudioClip typingSound;
+
+    // Prevent the start screen from appearing again after death
     public static bool levelStarted = false;
 
     private PlayerController player;
     private Rigidbody2D playerRB;
+
     private string title;
     private string story;
     private string button;
+
     private bool musicStopped = false;
+
     private SpriteRenderer playerSR;
     private Animator playerAnim;
-    private float spawnX; //where alex stops after walking out of the door
 
-    // Start is called before the first frame update
+    private float spawnX;
+
     void Start()
     {
         player = FindObjectOfType<PlayerController>();
+
         playerRB = player.GetComponent<Rigidbody2D>();
         playerSR = player.GetComponent<SpriteRenderer>();
         playerAnim = player.GetComponent<Animator>();
 
         if (levelStarted == true)
         {
-            startScreen.SetActive(false); //the player already started the level before, so go straight to the level
+            startScreen.SetActive(false);
         }
         else
         {
-            startScreen.SetActive(false); //it appears after alex walks in from the door
+            startScreen.SetActive(false);
 
-            //freezing the player in place while the start screen is shown (like lab 9)
-            playerRB.constraints = RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezePositionY;
+            // Freeze the player
+            playerRB.constraints =
+                RigidbodyConstraints2D.FreezePositionX |
+                RigidbodyConstraints2D.FreezePositionY;
+
             player.enabled = false;
             ball.SetActive(false);
 
-            //keep the sentences written in the Inspector, then empty the texts so they can be typed
+            // Save the original text
             title = titleText.text;
             story = storyText.text;
             button = buttonText.text;
+
+            // Clear the text
             titleText.text = "";
             storyText.text = "";
             buttonText.text = "";
+
             exploreButton.SetActive(false);
 
-            //alex starts inside the door (hidden), then walks in to his normal start point
+            // Alex starts inside the door
             spawnX = player.transform.position.x;
-            player.transform.position = new Vector3(entranceDoor.transform.position.x + 1.2f, player.transform.position.y, 0);
-            playerSR.enabled = false; //like the flicker in lab 6
+
+            player.transform.position = new Vector3(
+                entranceDoor.transform.position.x + 1.2f,
+                player.transform.position.y,
+                0
+            );
+
+            playerSR.enabled = false;
 
             StartCoroutine(EnterFromDoor());
         }
     }
 
-    // Update is called once per frame
     void Update()
     {
-        //the first Update runs after the Start() of every object, so the Audio Manager already started the music.
-        //stop it here, so the background music waits until the player clicks Explore
+        // Stop background music while start screen is displayed
         if (levelStarted == false && musicStopped == false)
         {
-            AudioManager.Instance.musicSource.enabled = false; //turned off (like sr.enabled in lab 6)
+            AudioManager.Instance.musicSource.enabled = false;
             musicStopped = true;
         }
     }
 
-    //the door opens, alex walks in from level 1, the door closes, then the start screen appears
+    // Alex enters through the classroom door
     IEnumerator EnterFromDoor()
     {
         yield return new WaitForSeconds(0.5f);
-        entranceDoor.SetBool("isOpen", true); //like the animations in lab 3
+
+        entranceDoor.SetBool("isOpen", true);
+
         yield return new WaitForSeconds(0.4f);
 
         playerSR.enabled = true;
+
         playerRB.constraints = RigidbodyConstraints2D.FreezeRotation;
-        playerAnim.SetFloat("Speed", player.moveSpeed); //walking animation
+
+        playerAnim.SetFloat("Speed", player.moveSpeed);
+
         while (player.transform.position.x < spawnX)
         {
-            playerRB.velocity = new Vector2(player.moveSpeed / 2, playerRB.velocity.y); //walking slowly with velocity like lab 2
+            playerRB.velocity = new Vector2(
+                player.moveSpeed / 2,
+                playerRB.velocity.y
+            );
+
             yield return new WaitForSeconds(0.02f);
         }
-        playerRB.velocity = new Vector2(0, 0);
+
+        playerRB.velocity = Vector2.zero;
+
         playerAnim.SetFloat("Speed", 0);
-        playerRB.constraints = RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezePositionY;
+
+        playerRB.constraints =
+            RigidbodyConstraints2D.FreezePositionX |
+            RigidbodyConstraints2D.FreezePositionY;
 
         yield return new WaitForSeconds(0.3f);
+
         entranceDoor.SetBool("isOpen", false);
+
         yield return new WaitForSeconds(0.6f);
 
         startScreen.SetActive(true);
+
         StartCoroutine(TypeStartScreen());
     }
 
-    //types the title, then the story, then the button, letter by letter (like the dialogue in lab 9)
+    // Type the start screen with sound effects
     IEnumerator TypeStartScreen()
     {
+        int soundCounter = 0;
+
+        // Type title
         foreach (char letter in title.ToCharArray())
         {
             titleText.text += letter;
+
+            if (!char.IsWhiteSpace(letter))
+            {
+                soundCounter++;
+
+                if (soundCounter % 3 == 0)
+                {
+                    AudioManager.Instance.sfxSource.PlayOneShot(typingSound);
+                }
+            }
+
             yield return new WaitForSeconds(typingSpeed);
         }
 
+        // Type story
         foreach (char letter in story.ToCharArray())
         {
             storyText.text += letter;
+
+            if (!char.IsWhiteSpace(letter))
+            {
+                soundCounter++;
+
+                if (soundCounter % 3 == 0)
+                {
+                    AudioManager.Instance.sfxSource.PlayOneShot(typingSound);
+                }
+            }
+
             yield return new WaitForSeconds(typingSpeed);
         }
 
-        exploreButton.SetActive(true); //the button appears when the story is written
+        // Show Explore button
+        exploreButton.SetActive(true);
 
+        // Type button text
         foreach (char letter in button.ToCharArray())
         {
             buttonText.text += letter;
+
+            if (!char.IsWhiteSpace(letter))
+            {
+                soundCounter++;
+
+                if (soundCounter % 3 == 0)
+                {
+                    AudioManager.Instance.sfxSource.PlayOneShot(typingSound);
+                }
+            }
+
             yield return new WaitForSeconds(typingSpeed);
         }
     }
 
-    //linked to the OnClick() of the button on the start screen
+    // Called by Explore button
     public void StartLevel()
     {
         levelStarted = true;
+
         startScreen.SetActive(false);
 
-        //unfreeze the player, and the ball starts following him
+        // Unfreeze player
         playerRB.constraints = RigidbodyConstraints2D.FreezeRotation;
+
         player.enabled = true;
+
+        // Activate the ball
         ball.SetActive(true);
 
+        // Start background music
         AudioManager.Instance.musicSource.enabled = true;
-        AudioManager.Instance.PlayMusic(AudioManager.Instance.overworldMusic); //the background music starts now (like lab 7)
+
+        AudioManager.Instance.PlayMusic(
+            AudioManager.Instance.overworldMusic
+        );
     }
 }

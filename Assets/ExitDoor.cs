@@ -10,6 +10,7 @@ public class ExitDoor : MonoBehaviour
     public GameObject openSafeHint; //"Door Is Locked Collect The Library Permit" in the Canvas
     public GameObject collectSymbolHint; //"Door Is Locked Collect The Triangle Symbol" in the Canvas
     public Animator doorAnim; //the exit door panel, it opens before going to the next level
+    public GameObject unlockedSparkles; //sparkles on the door when alex has the permit and the triangle
 
     private bool playerNear = false;
 
@@ -23,6 +24,9 @@ public class ExitDoor : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //the door sparkles only when it can be opened
+        unlockedSparkles.SetActive(PlayerStats.hasLibraryPermit == true && PlayerStats.hasTriangle == true);
+
         if (playerNear == true && Input.GetKeyDown(KeyCode.E))
         {
             //the door opens only if the player has the Library Permit and the Triangle Symbol

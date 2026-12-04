@@ -1,19 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
 
-//the End Screen of the game. It appears only after alex goes through the door.
-//First the ending story, then THE END with two buttons: MAIN MENU and RETRY LEVEL (like the buttons in lab 9)
+//the End Screen scene of the game. Level 5 loads this scene after alex goes through the door (SceneManager.LoadScene like lab 7).
+//First the ending story, then THE END with the MAIN MENU button (like the buttons in lab 9)
 public class Level5EndScreen : MonoBehaviour
 {
-    public GameObject endScreen;
     public GameObject storyPanel; //dark panel with "THE CURSE IS BROKEN" and the story
     public TextMeshProUGUI storyTitle;
     public TextMeshProUGUI storyText;
-    public GameObject buttons; //MAIN MENU and RETRY LEVEL
+    public GameObject buttons; //the MAIN MENU button
     public TextMeshProUGUI messageText; //small message under the buttons
+    public Image fader; //black image on top of everything
     public float typingSpeed = 0.03f;
     public string mainMenuScene = ""; //the name of the Main Menu scene in File > Build Settings (not made yet)
     public AudioClip endingMusic;
@@ -21,7 +22,6 @@ public class Level5EndScreen : MonoBehaviour
 
     private string title;
     private string story;
-    private bool shown = false;
     private bool leaving = false;
 
     // Start is called before the first frame update
@@ -32,28 +32,18 @@ public class Level5EndScreen : MonoBehaviour
         storyTitle.text = "";
         storyText.text = "";
         messageText.text = "";
-        endScreen.SetActive(false);
-    }
-
-    //called by the Level 5 Manager when alex has gone through the door
-    public void ShowEndScreen()
-    {
-        if (shown == true)
-        {
-            return; //only once
-        }
-        shown = true;
+        fader.color = new Color(0, 0, 0, 1);
         StartCoroutine(TypeStory());
     }
 
     IEnumerator TypeStory()
     {
-        endScreen.SetActive(true);
         storyPanel.SetActive(true);
         buttons.SetActive(false);
         AudioManager.Instance.musicSource.enabled = true;
         AudioManager.Instance.PlayMusic(endingMusic); //like lab 7
-        yield return StartCoroutine(Level5Manager.Instance.FadeFromBlack());
+        StartCoroutine(Fade(1f, 0f));
+        yield return new WaitForSeconds(0.8f);
 
         foreach (char letter in title.ToCharArray()) //like TypeDialogue() in lab 9
         {
@@ -68,11 +58,26 @@ public class Level5EndScreen : MonoBehaviour
         }
         yield return new WaitForSeconds(3f); //time to read
 
-        //the story goes away and THE END appears with the buttons
-        yield return StartCoroutine(Level5Manager.Instance.FadeToBlack());
+        //the story goes away and THE END appears with the MAIN MENU button
+        StartCoroutine(Fade(0f, 1f));
+        yield return new WaitForSeconds(0.8f);
         storyPanel.SetActive(false);
         buttons.SetActive(true);
-        yield return StartCoroutine(Level5Manager.Instance.FadeFromBlack());
+        StartCoroutine(Fade(1f, 0f));
+        yield return new WaitForSeconds(0.8f);
+    }
+
+    //the black fader goes from one alpha to another in 0.8 seconds (Mathf.Lerp like lab 4)
+    IEnumerator Fade(float from, float to)
+    {
+        float t = 0f;
+        while (t < 1f)
+        {
+            t = t + 0.02f / 0.8f;
+            fader.color = new Color(0, 0, 0, Mathf.Lerp(from, to, t));
+            yield return new WaitForSeconds(0.02f);
+        }
+        fader.color = new Color(0, 0, 0, to);
     }
 
     //linked to the OnClick() of the MAIN MENU button
@@ -82,7 +87,7 @@ public class Level5EndScreen : MonoBehaviour
         {
             return;
         }
-        Level5Manager.Instance.PlaySound(clickSound);
+        AudioManager.Instance.PlayRandomSFX(clickSound);
 
         if (mainMenuScene == "")
         {
@@ -91,32 +96,14 @@ public class Level5EndScreen : MonoBehaviour
         }
 
         leaving = true;
-        Level5Manager.introSeen = false; //next time Level 5 is played, the start screen appears again
         StartCoroutine(LeaveTo(mainMenuScene));
-    }
-
-    //linked to the OnClick() of the RETRY LEVEL button
-    public void RetryLevel()
-    {
-        if (leaving == true)
-        {
-            return;
-        }
-        leaving = true;
-        Level5Manager.Instance.PlaySound(clickSound);
-        StartCoroutine(LeaveTo(Level5Manager.Instance.levelName));
     }
 
     IEnumerator LeaveTo(string scene)
     {
-        yield return StartCoroutine(Level5Manager.Instance.FadeToBlack());
-        if (scene == Level5Manager.Instance.levelName)
-        {
-            Level5Manager.Instance.RetryLevel(); //Level 5 again from the beginning, with the start screen
-        }
-        else
-        {
-            SceneManager.LoadScene(scene);
-        }
+        StartCoroutine(Fade(0f, 1f));
+        yield return new WaitForSeconds(0.8f);
+        Level5Manager.introSeen = false; //next time Level 5 is played, the start screen appears again
+        SceneManager.LoadScene(scene);
     }
 }

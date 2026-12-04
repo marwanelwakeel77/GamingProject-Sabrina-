@@ -25,6 +25,7 @@ public static class Level5Builder
     const string ANIM = ROOT + "/Animations";
     const string PREFABS = ROOT + "/Prefabs";
     const string SCENE = "Assets/Scenes/level 5.unity";
+    const string END_SCENE = "Assets/Scenes/End Screen.unity"; //the End Screen is its own scene
     const string L2 = "Assets/Level 2 Assets";
 
     static readonly Color Gold = new Color(1f, 0.82f, 0.48f, 1f);
@@ -69,9 +70,18 @@ public static class Level5Builder
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene, SCENE);
         AddToBuildSettings(SCENE);
+
+        //the End Screen scene (level 5 loads it after alex goes through the door)
+        var endScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        BuildEndScene();
+        EditorSceneManager.MarkSceneDirty(endScene);
+        EditorSceneManager.SaveScene(endScene, END_SCENE);
+        AddToBuildSettings(END_SCENE);
+
+        EditorSceneManager.OpenScene(SCENE);
         AssetDatabase.SaveAssets();
-        Debug.Log("Level 5 built and saved to " + SCENE + ". Press Play to test it.");
-        EditorUtility.DisplayDialog("Level 5", "Level 5 was built and saved to\n" + SCENE + "\n\nPress Play to test it.", "OK");
+        Debug.Log("Level 5 built and saved to " + SCENE + " and the End Screen to " + END_SCENE + ". Press Play to test it.");
+        EditorUtility.DisplayDialog("Level 5", "Level 5 was built and saved to\n" + SCENE + "\n\nThe End Screen scene was saved to\n" + END_SCENE + "\n\nPress Play to test it.", "OK");
     }
 
     // ------------------------------------------------------------------ import
@@ -95,7 +105,7 @@ public static class Level5Builder
             Single(UIART + "/" + n + ".png", 194f, new Vector2(0.5f, 0.5f), false);
         Single(UIART + "/Hint_Frame.png", 100f, new Vector2(0.5f, 0.5f), false);
         Single(UIART + "/Close_Button.png", 100f, new Vector2(0.5f, 0.5f), false);
-        foreach (var n in new[] { "Level5_Start_Screen", "Sabrina_Message_Screen", "Level5_End_Screen", "Device_Puzzle_Frame", "Device_Timer_Frame", "Gothic_Button_Frame", "End_Button_Frame" })
+        foreach (var n in new[] { "Level5_Start_Screen", "Sabrina_Message_Screen", "Level5_End_Screen", "Level5_End_Screen_Clean", "Device_Puzzle_Frame", "Device_Timer_Frame", "Gothic_Button_Frame", "End_Button_Frame" })
             Single(UIART + "/" + n + ".png", 100f, new Vector2(0.5f, 0.5f), false);
 
         //long music is streamed, short sounds are loaded in memory
@@ -466,11 +476,9 @@ public static class Level5Builder
     //stay on the same spot of the artwork at every screen size
     static RectTransform Fitted(RectTransform parent, string name, Sprite s)
     {
-        var rt = UI(name, parent);
+        //a normal Image that fills its parent (children use 0..1 anchors on it)
+        var rt = Anchor(UI(name, parent), 0f, 0f, 1f, 1f);
         Img(rt, s, Color.white);
-        var f = rt.gameObject.AddComponent<AspectRatioFitter>();
-        f.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
-        f.aspectRatio = s.rect.width / s.rect.height;
         return rt;
     }
 
@@ -669,7 +677,7 @@ public static class Level5Builder
         var alex = (GameObject)PrefabUtility.InstantiatePrefab(alexPrefab);
         alex.name = "alex";
         alex.transform.position = startPoint.transform.position;
-        alex.transform.localScale = new Vector3(0.91563797f, 0.6929629f, 1f); //the same size as in level 2
+        alex.transform.localScale = new Vector3(0.779f, 0.6929629f, 1f); //the same size as in level 2 (level 1 proportions)
         var pc = alex.GetComponent<PlayerController>();
         pc.jumpHeight = 20f; //the same as in level 2
         var stats = alex.AddComponent<PlayerStats>();
@@ -1032,10 +1040,9 @@ public static class Level5Builder
         shooting.ammoText = Txt(Anchor(UI("Ammo Text", ammoPanel), 0.05f, 0.5f, 0.95f, 0.95f), "AMMO  10 / 10", 30, Gold, TextAlignmentOptions.Left, true, 14);
         shooting.ammoText.fontStyle = FontStyles.Bold;
         var row = Anchor(UI("Bullets", ammoPanel), 0.04f, 0.08f, 0.96f, 0.46f);
-        var hl = row.gameObject.AddComponent<HorizontalLayoutGroup>();
-        hl.spacing = 4; hl.childControlWidth = true; hl.childControlHeight = true; hl.childForceExpandWidth = true; hl.childForceExpandHeight = true;
+        //10 bullet images side by side, each one takes a tenth of the row
         var icons2 = new Image[10];
-        for (int i = 0; i < 10; i++) icons2[i] = Img(UI("Bullet " + (i + 1), row), bulletSprite, Color.white, true);
+        for (int i = 0; i < 10; i++) icons2[i] = Img(Anchor(UI("Bullet " + (i + 1), row), i * 0.1f + 0.01f, 0f, i * 0.1f + 0.09f, 1f), bulletSprite, Color.white, true);
         shooting.bulletIcons = icons2;
         var reload = Anchor(UI("Reload", ammoPanel), 0.04f, 0.06f, 0.96f, 0.48f);
         Img(reload, white, new Color(0, 0, 0, 0.85f));
@@ -1168,19 +1175,57 @@ public static class Level5Builder
         intro.continueSound = sClick;
         manager.intro = intro;
 
-        // ---------- end screen
-        var endCanvas = Section("End Screen UI");
-        var endGO = UI("End Screen Controller", endCanvas);
+        // ---------- fader (on top of everything)
+        var faderCanvas = Section("Fade");
+        var fader = UI("Fader", faderCanvas);
+        manager.fader = Img(fader, white, Color.black);
+        manager.fader.raycastTarget = true;
+        manager.faderText = Txt(Anchor(UI("Fader Text", fader), 0.15f, 0.35f, 0.85f, 0.65f), "", 48, new Color(1f, 0.45f, 0.35f), TextAlignmentOptions.Center, true, 16);
+        manager.faderText.fontStyle = FontStyles.Bold;
+    }
+
+    //the End Screen scene: camera, Audio Manager, one Canvas with the story, THE END art, the MAIN MENU button and a fader
+    static void BuildEndScene()
+    {
+        var sMusic = Clip(AUDIO + "/Final Room Music.mp3");
+        var sClick = Clip(AUDIO + "/Button Click.mp3");
+        var endArt = LoadSprite(UIART + "/Level5_End_Screen_Clean.png"); //THE END artwork without the painted buttons
+        var buttonFrame = LoadSprite(UIART + "/Gothic_Button_Frame.png");
+
+        var camGO = new GameObject("Main Camera");
+        camGO.tag = "MainCamera";
+        camGO.transform.position = new Vector3(0, 0, -10f);
+        var cam = camGO.AddComponent<Camera>();
+        cam.orthographic = true;
+        cam.clearFlags = CameraClearFlags.SolidColor;
+        cam.backgroundColor = Color.black;
+        camGO.AddComponent<AudioListener>();
+
+        //an Audio Manager like level 2 (when the player comes from Level 5 that one is kept and this one removes itself)
+        var amGO = GO("Audio Manager", null, Vector3.zero);
+        var am = amGO.AddComponent<AudioManager>();
+        am.musicSource = amGO.AddComponent<AudioSource>();
+        am.musicSource.loop = true; am.musicSource.playOnAwake = false; am.musicSource.volume = 0.55f;
+        am.sfxSource = amGO.AddComponent<AudioSource>();
+        am.sfxSource.playOnAwake = false;
+        am.overworldMusic = sMusic;
+
+        var es = new GameObject("EventSystem");
+        es.AddComponent<EventSystem>();
+        es.AddComponent<StandaloneInputModule>();
+
+        var canvas = MakeCanvas("Canvas", 10, false);
+        mainCanvas = canvas.transform;
+        var endGO = UI("End Screen Controller", mainCanvas);
         var end = endGO.gameObject.AddComponent<Level5EndScreen>();
-        var endRoot = UI("End Screen", endCanvas);
-        end.endScreen = endRoot.gameObject;
+        var endRoot = UI("End Screen", mainCanvas);
         Img(UI("Black", endRoot), white, Color.black);
         var endArtRT = Fitted(endRoot, "End Screen Art", endArt);
         var buttons = UI("Buttons", endArtRT);
         end.buttons = buttons.gameObject;
-        //the two buttons sit exactly on the button frames of the artwork
-        MakeButton(Anchor(UI("Retry", buttons), 0.271f, 0.09f, 0.487f, 0.194f), "RETRY LEVEL Button", buttonFrame, "RETRY LEVEL", 30, end.RetryLevel);
-        MakeButton(Anchor(UI("Menu", buttons), 0.512f, 0.09f, 0.727f, 0.194f), "MAIN MENU Button", buttonFrame, "MAIN MENU", 30, end.MainMenu);
+        //one MAIN MENU button in the middle, under the three symbols
+        var menuButton = MakeButton(Anchor(UI("Menu", buttons), 0.35f, 0.06f, 0.65f, 0.2f), "MAIN MENU Button", buttonFrame, "MAIN MENU", 30, end.MainMenu);
+        ((Image)menuButton.targetGraphic).preserveAspect = false; //the frame fills the whole button
         end.messageText = Txt(Anchor(UI("Message", buttons), 0.3f, 0.02f, 0.7f, 0.075f), "", 22, Ivory, TextAlignmentOptions.Center, true, 10);
         var story = UI("Story", endRoot);
         end.storyPanel = story.gameObject;
@@ -1192,15 +1237,10 @@ public static class Level5Builder
         end.endingMusic = sMusic;
         end.clickSound = sClick;
         end.mainMenuScene = FindMainMenuScene();
-        manager.endScreen = end;
 
-        // ---------- fader (on top of everything)
-        var faderCanvas = Section("Fade");
-        var fader = UI("Fader", faderCanvas);
-        manager.fader = Img(fader, white, Color.black);
-        manager.fader.raycastTarget = true;
-        manager.faderText = Txt(Anchor(UI("Fader Text", fader), 0.15f, 0.35f, 0.85f, 0.65f), "", 48, new Color(1f, 0.45f, 0.35f), TextAlignmentOptions.Center, true, 16);
-        manager.faderText.fontStyle = FontStyles.Bold;
+        var fader = UI("Fader", mainCanvas);
+        end.fader = Img(fader, white, Color.black);
+        end.fader.raycastTarget = false; //the buttons can be clicked through it
     }
 
     //the Main Menu scene is not guessed: only a scene in the Build Settings whose name contains "menu" is used

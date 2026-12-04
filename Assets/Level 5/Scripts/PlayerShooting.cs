@@ -79,10 +79,10 @@ public class PlayerShooting : MonoBehaviour
         float t = 0f;
         while (t < reloadTime)
         {
-            t = t + Time.deltaTime;
+            t = t + 0.02f;
             reloadBar.fillAmount = t / reloadTime;
             reloadText.text = "RELOADING " + (int)(reloadTime - t + 1) + "s";
-            yield return null;
+            yield return new WaitForSeconds(0.02f);
         }
 
         ammo = maxAmmo;

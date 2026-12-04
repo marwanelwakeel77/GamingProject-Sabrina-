@@ -30,7 +30,7 @@ public class Level5Manager : MonoBehaviour
     public GhostController ghost;
     public SpikeTrap[] spikeTraps;
     public GameObject ghostBarrier; //invisible wall, removed when the ghost is defeated
-    public Level5EndScreen endScreen;
+    public string endScene = "End Screen"; //the End Screen scene (File > Build Settings)
 
     public HintText hint; //the message frame (the script of level 2)
     public GameObject promptBox; //"Press E to ..." frame
@@ -82,8 +82,8 @@ public class Level5Manager : MonoBehaviour
 
     IEnumerator StartLevel()
     {
-        //wait one frame: the Inventory Manager hides every icon in its Start(), so the symbols are added after it
-        yield return null;
+        //wait a moment: the Inventory Manager hides every icon in its Start(), so the symbols are added after it
+        yield return new WaitForSeconds(0.1f);
         FreezePlayer();
 
         if (giveAllSymbolsForTesting == true)
@@ -120,7 +120,8 @@ public class Level5Manager : MonoBehaviour
         else
         {
             //alex died before, so he goes straight back to the checkpoint
-            yield return StartCoroutine(FadeFromBlack());
+            StartCoroutine(FadeFromBlack());
+            yield return new WaitForSeconds(0.8f);
             PlaySound(checkpointSound);
             UnfreezePlayer();
             ShowHint("Back at the checkpoint. Find a way to restore the power.");
@@ -186,8 +187,8 @@ public class Level5Manager : MonoBehaviour
         while (player.transform.position.x < doorway.position.x && walkTime < 2f)
         {
             playerRB.velocity = new Vector2(player.moveSpeed / 2, playerRB.velocity.y); //walking slowly with velocity like lab 2
-            walkTime = walkTime + Time.deltaTime;
-            yield return null;
+            walkTime = walkTime + 0.02f;
+            yield return new WaitForSeconds(0.02f);
         }
         playerRB.velocity = new Vector2(0, 0);
         playerAnim.SetFloat("Speed", 0);
@@ -195,8 +196,10 @@ public class Level5Manager : MonoBehaviour
         yield return new WaitForSeconds(0.3f);
         playerSR.enabled = false; //alex is gone through the door (like sr.enabled in lab 6)
 
-        yield return StartCoroutine(FadeToBlack());
-        endScreen.ShowEndScreen();
+        StartCoroutine(FadeToBlack());
+
+        yield return new WaitForSeconds(0.8f);
+        SceneManager.LoadScene(endScene); //the End Screen is its own scene (like LoadScene in lab 7)
     }
 
     //every failure starts Level 5 again from the beginning
@@ -218,7 +221,8 @@ public class Level5Manager : MonoBehaviour
         playerSR.color = new Color(1f, 0.35f, 0.35f, 1f); //alex turns red
 
         faderText.text = reason + "\n\nBack to the Level 5 checkpoint...";
-        yield return StartCoroutine(FadeToBlack());
+        StartCoroutine(FadeToBlack());
+        yield return new WaitForSeconds(0.8f);
         yield return new WaitForSeconds(1.8f);
 
         //loading the scene again resets everything in Level 5.
@@ -226,7 +230,7 @@ public class Level5Manager : MonoBehaviour
         SceneManager.LoadScene(levelName);
     }
 
-    //the RETRY LEVEL button of the End Screen: Level 5 again, with the start screen
+    //Level 5 again from the beginning, with the start screen
     public void RetryLevel()
     {
         introSeen = false;
@@ -309,9 +313,9 @@ public class Level5Manager : MonoBehaviour
         float t = 0f;
         while (t < 1f)
         {
-            t = t + Time.deltaTime / 0.8f;
+            t = t + 0.02f / 0.8f;
             fader.color = new Color(0, 0, 0, Mathf.Lerp(0f, 1f, t));
-            yield return null;
+            yield return new WaitForSeconds(0.02f);
         }
     }
 
@@ -322,9 +326,9 @@ public class Level5Manager : MonoBehaviour
         float t = 0f;
         while (t < 1f)
         {
-            t = t + Time.deltaTime / 0.8f;
+            t = t + 0.02f / 0.8f;
             fader.color = new Color(0, 0, 0, Mathf.Lerp(1f, 0f, t));
-            yield return null;
+            yield return new WaitForSeconds(0.02f);
         }
         fader.gameObject.SetActive(false);
     }

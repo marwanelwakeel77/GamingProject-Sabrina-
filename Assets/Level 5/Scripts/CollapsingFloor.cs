@@ -69,7 +69,7 @@ public class CollapsingFloor : MonoBehaviour
         int stage = 0;
         while (t < collapseTime && finished == false)
         {
-            t = t + Time.deltaTime;
+            t = t + 0.02f;
             countdownText.text = "" + (int)(collapseTime - t + 1);
 
             //the 8 pictures are spread over the 7 seconds (the last one, with no floor, is at 7 seconds)
@@ -83,21 +83,20 @@ public class CollapsingFloor : MonoBehaviour
                 }
                 Level5Manager.Instance.PlaySound(crackSound);
             }
-            yield return null;
+            yield return new WaitForSeconds(0.02f);
         }
 
-        if (finished == true)
+        //if alex is safe the floor stays like this, otherwise it is gone and alex falls into the fire
+        //(the fire under it starts the level again)
+        if (finished == false)
         {
-            yield break; //alex is safe, the floor stays like this
+            for (int i = 0; i < parts.Length; i++)
+            {
+                parts[i].sprite = stages[stages.Length - 1];
+            }
+            floorCollider.enabled = false;
+            countdownText.text = "0";
         }
-
-        //the floor is gone: alex falls into the fire (the fire under it starts the level again)
-        for (int i = 0; i < parts.Length; i++)
-        {
-            parts[i].sprite = stages[stages.Length - 1];
-        }
-        floorCollider.enabled = false;
-        countdownText.text = "0";
     }
 
     void OnTriggerEnter2D(Collider2D other)
