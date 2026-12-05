@@ -5,7 +5,7 @@ using UnityEngine;
 public class CameraZoom : MonoBehaviour
 {
     public Camera Cam;
-    private float TargetZoom = 3;
+    public float TargetZoom = 3;
     private float ScrollData;
     public float ZoomSpeed=3;
     public float minZoom = 3; //the closest the camera can zoom in

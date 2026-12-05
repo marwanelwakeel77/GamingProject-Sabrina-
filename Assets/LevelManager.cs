@@ -47,6 +47,25 @@ public class LevelManager : MonoBehaviour
     {
         
     }
+    //alex lost all his health. Level 2 (restartLevel checked) shows the Game Over screen,
+    //and its Retry button loads the level again, with alex back at the checkpoint
+    public void LoseAllHealth()
+    {
+        if (restartLevel == true && Level5Manager.Instance == null)
+        {
+            if (clearLevel2Items == true)
+            {
+                PlayerStats.hasTriangle = false;
+                PlayerStats.hasLibraryPermit = false;
+            }
+            PlayerStats.lastLevel = SceneManager.GetActiveScene().buildIndex; //the level that Retry loads
+            SceneManager.LoadScene("GameOver");
+            return;
+        }
+
+        RespawnPlayer(); //the other levels work like before
+    }
+
     public void RespawnPlayer()
     {
         //Level 5 has its own restart (death screen, then the whole level from the beginning)
@@ -71,7 +90,7 @@ public class LevelManager : MonoBehaviour
                 PlayerStats.hasLibraryPermit = false;
             }
             justRespawned = true; //the new level starts the music after the respawn sound
-            SceneManager.LoadScene(levelName); //load the level again from the beginning
+            SceneManager.LoadScene(2); //load the level again from the beginning
             return;
         }
 
