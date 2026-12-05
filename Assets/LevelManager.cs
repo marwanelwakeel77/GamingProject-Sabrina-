@@ -47,6 +47,27 @@ public class LevelManager : MonoBehaviour
     {
         
     }
+    //alex lost all his health. Level 2 (restartLevel checked) and level 3 show the Game Over screen,
+    //and its Retry button loads the level again, with alex back at the checkpoint
+    public void LoseAllHealth()
+    {
+        bool isLevel3 = cipherPages != null && cipherPages.Length > 0; //only level 3 has cipher pages
+
+        if ((restartLevel == true || isLevel3 == true) && Level5Manager.Instance == null)
+        {
+            if (restartLevel == true && clearLevel2Items == true) //level 3 keeps the level 2 items
+            {
+                PlayerStats.hasTriangle = false;
+                PlayerStats.hasLibraryPermit = false;
+            }
+            PlayerStats.lastLevel = SceneManager.GetActiveScene().buildIndex; //the level that Retry loads
+            SceneManager.LoadScene("GameOver");
+            return;
+        }
+
+        RespawnPlayer(); //the other levels work like before
+    }
+
     public void RespawnPlayer()
     {
         //Level 5 has its own restart (death screen, then the whole level from the beginning)

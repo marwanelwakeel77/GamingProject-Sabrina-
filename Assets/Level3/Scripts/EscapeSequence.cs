@@ -53,7 +53,7 @@ public class EscapeSequence : MonoBehaviour
         if (timerRunning == false)
             return;
 
-        if (secretPassage.levelCompletePanel.activeSelf || !secretPassage.IsOpen())
+        if (secretPassage.HasEntered() || !secretPassage.IsOpen())
         {
             SetAlarm(false);
             timerRunning = false;

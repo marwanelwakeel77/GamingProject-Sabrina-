@@ -45,6 +45,6 @@ public class DeadlyDrop : MonoBehaviour
     {
         yield return new WaitForSeconds(2.5f);
         isDying = false;
-        FindObjectOfType<LevelManager>().RespawnPlayer();
+        FindObjectOfType<LevelManager>().LoseAllHealth();
     }
 }

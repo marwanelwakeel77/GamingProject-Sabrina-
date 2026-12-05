@@ -62,6 +62,7 @@ public class MainMenu : MonoBehaviour
         PlayerStats.hasTriangle = false;
         PlayerStats.hasLibraryPermit = false;
         StartScreen.levelStarted = false;
+        LibraryIntroduction.introSeen = false;
         Level5Manager.introSeen = false;
 
         StopAllCoroutines();

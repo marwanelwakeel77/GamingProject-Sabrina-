@@ -880,9 +880,9 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: e49fa4a5d3d34441f86d51c90e0aac05, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 3ad35fa8164794b85a7e9f0fece77527, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.25
+  m_Volume: 0.5
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -998,7 +998,7 @@ MonoBehaviour:
   mainMenuScene: 0
   musicSource: {fileID: 1046686773}
   sfxSource: {fileID: 1046686772}
-  gameOverSound: {fileID: 8300000, guid: fc9415dbd8f942142a65b9e4059c9184, type: 3}
+  gameOverSound: {fileID: 0}
   clickSound: {fileID: 8300000, guid: a1e0aca143145c94c8ba6983990732f6, type: 3}
 --- !u!1 &1463153521
 GameObject:

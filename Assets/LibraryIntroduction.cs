@@ -12,8 +12,18 @@ public class LibraryIntroduction : MonoBehaviour
 
     private string fullText;
 
+    // static so the introduction does not appear again after Game Over -> Retry
+    public static bool introSeen = false;
+
     void Start()
     {
+        if (introSeen == true)
+        {
+            introPanel.SetActive(false);
+            Time.timeScale = 1f;
+            return;
+        }
+
         Time.timeScale = 0f;
 
         introPanel.SetActive(true);
@@ -40,6 +50,7 @@ public class LibraryIntroduction : MonoBehaviour
     public void CloseIntroduction()
     {
         StopAllCoroutines();
+        introSeen = true;
 
         introPanel.SetActive(false);
         Time.timeScale = 1f;

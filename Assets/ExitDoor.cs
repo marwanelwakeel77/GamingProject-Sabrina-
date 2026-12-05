@@ -25,7 +25,10 @@ public class ExitDoor : MonoBehaviour
     void Update()
     {
         //the door sparkles only when it can be opened
-        unlockedSparkles.SetActive(PlayerStats.hasLibraryPermit == true && PlayerStats.hasTriangle == true);
+        if (unlockedSparkles != null) //optional, skip it if no sparkles object is assigned
+        {
+            unlockedSparkles.SetActive(PlayerStats.hasLibraryPermit == true && PlayerStats.hasTriangle == true);
+        }
 
         if (playerNear == true && Input.GetKeyDown(KeyCode.E))
         {

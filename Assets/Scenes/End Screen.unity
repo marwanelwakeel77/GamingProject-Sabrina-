@@ -419,7 +419,7 @@ MonoBehaviour:
   messageText: {fileID: 2103951867}
   fader: {fileID: 1329347482}
   typingSpeed: 0.03
-  mainMenuScene: 
+  mainMenuScene: MainMenu
   endingMusic: {fileID: 8300000, guid: b0ee7ca6cda325543b02f8062edafb1d, type: 3}
   clickSound: {fileID: 8300000, guid: 5e731bd7ee3f0bc42b275a7bc5f13bba, type: 3}
 --- !u!224 &535084894
