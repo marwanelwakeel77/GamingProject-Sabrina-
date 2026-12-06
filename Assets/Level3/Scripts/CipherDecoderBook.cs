@@ -47,8 +47,8 @@ public class CipherDecoderBook : MonoBehaviour
 
         if (PlayerStats.cipherPagesCollected >= 3)
         {
-            bodyText.text = "The title you seek is\n<size=125%><color=#F0C877>"
-                + bookTitle.ToUpper() + "</color></size>\n<b><color=#FFE08A>Choose the middle one.</color></b>\nIn Sabrina's cipher:";
+            bodyText.text = "The title you seek is\n<size=125%><color=#6B2A0F>"
+                + bookTitle.ToUpper() + "</color></size>\n<b><color=#8A1A10>Choose the middle one.</color></b>\nIn Sabrina's cipher:";
 
             // copy the cipher letters of the correct book from the shelf
             if (cipherTitle == null)
@@ -59,6 +59,10 @@ public class CipherDecoderBook : MonoBehaviour
                 rect.anchorMax = new Vector2(0.5f, 0.5f);
                 rect.anchoredPosition = Vector2.zero;
                 rect.localScale = Vector3.one * 0.75f;
+
+                // dark ink so the letters can be read on the parchment pages
+                foreach (UnityEngine.UI.Image glyph in cipherTitle.GetComponentsInChildren<UnityEngine.UI.Image>())
+                    glyph.color = new Color(0.22f, 0.11f, 0.05f, 1f);
             }
             cipherTitle.SetActive(true);
 

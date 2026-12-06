@@ -6,22 +6,22 @@ using UnityEngine;
 public class ElectricalSwitch : MonoBehaviour
 {
     public SpriteRenderer sr;
-    public Sprite offSprite; //red button
-    public Sprite onSprite; //green button
+    public Sprite offSprite; 
+    public Sprite onSprite; 
     public AudioClip switchSound;
-    public ParticleSystem sparks; //like the particles in lab 4
-    public RoomPower room; //the lights of the room
+    public ParticleSystem sparks; 
+    public RoomPower room; 
 
     private bool playerNear = false;
     private bool used = false;
 
-    // Start is called before the first frame update
+    
     void Start()
     {
         sr.sprite = offSprite;
     }
 
-    // Update is called once per frame
+    
     void Update()
     {
         if (playerNear == true && used == false && Level5Manager.Instance.PlayerIsFree() == true)

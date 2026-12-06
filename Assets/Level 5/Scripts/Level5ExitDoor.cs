@@ -5,18 +5,17 @@ using UnityEngine;
 //the big exit door. It opens once, after Sabrina's final message (closed -> opening -> open with golden light)
 public class Level5ExitDoor : MonoBehaviour
 {
-    public Animator doorAnim; //bool isOpen (like the doors of level 2 and the animations in lab 3)
-    public GameObject doorBlock; //a wall in front of the closed door
-    public GameObject floorBlock; //a wall before the collapsing floor
-    public SpriteRenderer doorLight; //golden light in the doorway
-    public ParticleSystem lightEffect; //like the particles in lab 4
+    public Animator doorAnim; 
+    public GameObject doorBlock; 
+    public GameObject floorBlock; 
+    public SpriteRenderer doorLight; 
+    public ParticleSystem lightEffect; 
     public AudioClip openSound;
-    public Transform doorway; //alex walks to this point when he leaves
+    public Transform doorway; 
 
     private bool open = false;
     private bool leaving = false;
 
-    // Start is called before the first frame update
     void Start()
     {
         doorAnim.SetBool("isOpen", false);
@@ -27,7 +26,7 @@ public class Level5ExitDoor : MonoBehaviour
 
     public void OpenDoor()
     {
-        //only once, and never before Sabrina's message
+        
         if (open == true || Level5Manager.Instance.messageDone == false)
         {
             return;
@@ -42,7 +41,7 @@ public class Level5ExitDoor : MonoBehaviour
         Level5Manager.Instance.PlaySound(openSound);
         lightEffect.Play();
 
-        //the golden light comes in the doorway (like the Lerp in lab 4)
+        
         Color c = doorLight.color;
         float t = 0f;
         while (t < 1f)

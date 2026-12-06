@@ -3,14 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
-//the start screen of Level 5. The sentences are written in the TextMeshPro objects in the Inspector,
-//then they are typed letter by letter (like the dialogue in lab 9 and the start screen of level 2)
 public class Level5Intro : MonoBehaviour
 {
     public GameObject startScreen; //Level 5 Start Screen
     public TextMeshProUGUI titleText; //"THE CURSE OF SABRINA"
-    public TextMeshProUGUI dialogueText; //the message in the big frame
-    public TextMeshProUGUI lastLineText; //"The truth is waiting for you." in gold
+    public TextMeshProUGUI dialogueText; 
+    public TextMeshProUGUI lastLineText; 
     public TextMeshProUGUI buttonText; //"Press Any Key to Continue" in the small frame
     public float typingSpeed = 0.02f;
     public AudioClip continueSound;
@@ -23,10 +21,8 @@ public class Level5Intro : MonoBehaviour
     private bool skipTyping = false;
     private bool waitingForKey = false;
 
-    // Start is called before the first frame update
     void Start()
     {
-        //keep the sentences written in the Inspector, then empty the texts so they can be typed
         title = titleText.text;
         dialogue = dialogueText.text;
         lastLine = lastLineText.text;
@@ -51,7 +47,7 @@ public class Level5Intro : MonoBehaviour
         yield return new WaitForSeconds(0.8f);
 
         typing = true;
-        foreach (char letter in title.ToCharArray()) //like TypeDialogue() in lab 9
+        foreach (char letter in title.ToCharArray()) 
         {
             if (skipTyping == true) break;
             titleText.text += letter;

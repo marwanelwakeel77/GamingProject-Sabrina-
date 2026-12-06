@@ -4,32 +4,29 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-//Sabrina's device (works like the calendar of level 2).
-//The first E opens the device screen. Left/Right arrows choose a symbol, E puts it in the glowing position.
-//20 seconds for the whole puzzle: closing the screen does not stop or reset the timer.
-//Symbols: 0 = Sun, 1 = Moon, 2 = Triangle (the same order as the positions on the device)
+
 public class SabrinaDevice : MonoBehaviour
 {
-    public GameObject devicePanel; //the full screen of the device
-    public Image[] slotGlows; //the glow of the 3 positions
-    public Image[] slotSymbols; //the symbol in each position, hidden until it is put in
-    public GameObject[] choices; //the symbols from the inventory at the bottom of the screen
-    public GameObject[] choiceHighlights; //gold glow behind the chosen symbol
+    public GameObject devicePanel; 
+    public Image[] slotGlows; 
+    public Image[] slotSymbols; 
+    public GameObject[] choices; 
+    public GameObject[] choiceHighlights; 
     public TextMeshProUGUI feedbackText;
     public TextMeshProUGUI timerText;
     public Image timerBar;
-    public GameObject hudTimer; //small timer on the game screen when the device screen is closed
+    public GameObject hudTimer; 
     public TextMeshProUGUI hudTimerText;
     public float timeLimit = 20f;
-    public AudioSource timerSound; //ticking sound, Loop checked (like the audio sources in lab 7)
+    public AudioSource timerSound; 
     public AudioClip insertSound;
     public AudioClip wrongSound;
     public AudioClip timeUpSound;
 
     //the device in the room
-    public SpriteRenderer[] symbolLights; //sun, moon and triangle light up one by one
-    public SpriteRenderer coreGlow; //the big red circle
-    public ParticleSystem magicEffect; //like the particles in lab 4
+    public SpriteRenderer[] symbolLights; 
+    public SpriteRenderer coreGlow; 
+    public ParticleSystem magicEffect; 
     public SpriteRenderer flash;
     public AudioClip activationSound;
     public SabrinaFinalMessage finalMessage;
@@ -69,7 +66,6 @@ public class SabrinaDevice : MonoBehaviour
             Level5Manager.Instance.ShowPrompt("Press E to interact with Sabrina's device.");
         }
 
-        //first E opens the device, after that E puts the chosen symbol in
         if (playerNear == true && solved == false && Level5Manager.Instance.failing == false && Input.GetKeyDown(KeyCode.E))
         {
             if (panelOpen == false)
@@ -101,7 +97,6 @@ public class SabrinaDevice : MonoBehaviour
             }
         }
 
-        //the timer keeps counting while the screen is open or closed (like the calendar of level 2)
         if (timerOn == true)
         {
             timeLeft = timeLeft - Time.deltaTime;
@@ -116,7 +111,6 @@ public class SabrinaDevice : MonoBehaviour
         }
     }
 
-    //true when all three symbols are in the inventory or already in the device
     bool AllSymbolsFound()
     {
         for (int i = 0; i < 3; i++)
@@ -141,12 +135,11 @@ public class SabrinaDevice : MonoBehaviour
         devicePanel.SetActive(true);
         hudTimer.SetActive(false);
         Level5Manager.Instance.HidePrompt();
-        Level5Manager.Instance.FreezePlayer(); //the arrows choose the symbols, they do not move alex
+        Level5Manager.Instance.FreezePlayer(); 
         feedbackText.text = "Choose a symbol with the arrows and press E to place it in the glowing position.";
         feedbackText.color = Color.white;
         ShowChoices();
 
-        //the timer starts the first time only, so opening the device again does not reset it
         if (timerStarted == false)
         {
             timerStarted = true;
@@ -167,7 +160,6 @@ public class SabrinaDevice : MonoBehaviour
         }
     }
 
-    //the first position that is still empty: 0 = Sun, 1 = Moon, 2 = Triangle
     int NextSlot()
     {
         for (int i = 0; i < 3; i++)
@@ -180,7 +172,6 @@ public class SabrinaDevice : MonoBehaviour
         return -1;
     }
 
-    //only the symbols that are still in the inventory can be chosen
     void ShowChoices()
     {
         for (int i = 0; i < 3; i++)
@@ -196,7 +187,6 @@ public class SabrinaDevice : MonoBehaviour
 
     void MoveSelection(int step)
     {
-        //go to the next symbol that is in the inventory
         for (int tries = 0; tries < 3; tries++)
         {
             selected = selected + step;
@@ -228,7 +218,6 @@ public class SabrinaDevice : MonoBehaviour
 
         if (selected != slot)
         {
-            //wrong symbol: the device refuses it. The player can try again while there is time
             Level5Manager.Instance.PlaySound(wrongSound);
             feedbackText.text = "The device rejects the " + symbolNames[selected] + ". It does not fit this position.";
             feedbackText.color = new Color(1f, 0.35f, 0.3f);
@@ -236,7 +225,6 @@ public class SabrinaDevice : MonoBehaviour
             return;
         }
 
-        //right symbol: it goes in the device and leaves the inventory
         filled[slot] = true;
         Level5Manager.Instance.UseSymbol(selected);
         Level5Manager.Instance.PlaySound(insertSound);
@@ -253,7 +241,6 @@ public class SabrinaDevice : MonoBehaviour
         }
     }
 
-    //the symbol gets smaller into its place
     IEnumerator GrowSymbol(Transform symbol)
     {
         float t = 0f;
@@ -273,7 +260,6 @@ public class SabrinaDevice : MonoBehaviour
         slotGlows[slot].color = glowColors[slot];
     }
 
-    //the three symbols are in the right places in time
     IEnumerator Activate()
     {
         solved = true;
@@ -284,11 +270,10 @@ public class SabrinaDevice : MonoBehaviour
         yield return new WaitForSeconds(1.3f);
 
         panelOpen = false;
-        devicePanel.SetActive(false); //alex stays frozen until Sabrina's message is finished
+        devicePanel.SetActive(false); 
         Level5Manager.Instance.OnDeviceActivated();
         Level5Manager.Instance.PlaySound(activationSound);
 
-        //the sun, the moon and the triangle light up one after the other (like the Lerp in lab 4)
         for (int i = 0; i < 3; i++)
         {
             Color c = symbolLights[i].color;
@@ -301,7 +286,6 @@ public class SabrinaDevice : MonoBehaviour
             }
         }
 
-        //the red core wakes up, with magic particles and a flash of light
         magicEffect.Play();
         Color core = coreGlow.color;
         float f = 0f;
@@ -315,10 +299,9 @@ public class SabrinaDevice : MonoBehaviour
 
         Level5Manager.Instance.ShowHint("Sabrina's device is activated!");
         yield return new WaitForSeconds(3f);
-        finalMessage.ShowMessage(); //Sabrina's final message appears only here
+        finalMessage.ShowMessage(); 
     }
 
-    //20 seconds are over: the level starts again and the symbols go back to the inventory
     void TimeUp()
     {
         timerOn = false;

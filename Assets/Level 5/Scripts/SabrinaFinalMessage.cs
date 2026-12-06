@@ -3,18 +3,17 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
-//Sabrina's final message. It appears once, only after the device is activated.
-//The text is written in the TextMeshPro objects in the Inspector and typed letter by letter (lab 9)
+
 public class SabrinaFinalMessage : MonoBehaviour
 {
     public GameObject messageScreen;
-    public TextMeshProUGUI titleText; //"SABRINA'S FINAL MESSAGE"
+    public TextMeshProUGUI titleText; 
     public TextMeshProUGUI messageText;
-    public TextMeshProUGUI signatureText; //"— Sabrina"
-    public GameObject continueButton; //OnClick() calls Continue()
+    public TextMeshProUGUI signatureText; 
+    public GameObject continueButton; 
     public Level5ExitDoor exitDoor;
     public float typingSpeed = 0.03f;
-    public AudioClip messageMusic; //soft and mysterious while the message is on the screen
+    public AudioClip messageMusic; 
     public AudioClip levelMusic;
     public AudioClip continueSound;
 
@@ -26,7 +25,7 @@ public class SabrinaFinalMessage : MonoBehaviour
     private bool skipTyping = false;
     private bool closing = false;
 
-    // Start is called before the first frame update
+    
     void Start()
     {
         title = titleText.text;
@@ -41,7 +40,7 @@ public class SabrinaFinalMessage : MonoBehaviour
 
     public void ShowMessage()
     {
-        //exactly once, and never before the device is activated
+        
         if (shown == true || Level5Manager.Instance.deviceActivated == false)
         {
             return;
@@ -57,12 +56,12 @@ public class SabrinaFinalMessage : MonoBehaviour
         StartCoroutine(Level5Manager.Instance.FadeToBlack());
         yield return new WaitForSeconds(0.8f);
         messageScreen.SetActive(true);
-        AudioManager.Instance.PlayMusic(messageMusic); //like lab 7
+        AudioManager.Instance.PlayMusic(messageMusic); 
         StartCoroutine(Level5Manager.Instance.FadeFromBlack());
         yield return new WaitForSeconds(0.8f);
 
         typing = true;
-        foreach (char letter in title.ToCharArray()) //like TypeDialogue() in lab 9
+        foreach (char letter in title.ToCharArray()) 
         {
             if (skipTyping == true) break;
             titleText.text += letter;
@@ -77,17 +76,17 @@ public class SabrinaFinalMessage : MonoBehaviour
         }
         typing = false;
 
-        //a key was pressed while typing: the whole message is shown at once
+        
         titleText.text = title;
         messageText.text = message;
 
         yield return new WaitForSeconds(1f);
         signatureText.text = signature;
-        yield return new WaitForSeconds(1.5f); //time to read the last lines
+        yield return new WaitForSeconds(1.5f); 
         continueButton.SetActive(true);
     }
 
-    // Update is called once per frame
+    
     void Update()
     {
         if (typing == true && Input.anyKeyDown)
@@ -96,7 +95,7 @@ public class SabrinaFinalMessage : MonoBehaviour
         }
     }
 
-    //linked to the OnClick() of the Continue button (like the buttons in lab 9)
+    
     public void Continue()
     {
         if (closing == true)
@@ -120,6 +119,6 @@ public class SabrinaFinalMessage : MonoBehaviour
 
         Level5Manager.Instance.OnFinalMessageDone();
         Level5Manager.Instance.UnfreezePlayer();
-        exitDoor.OpenDoor(); //the door opens only after the message
+        exitDoor.OpenDoor(); 
     }
 }

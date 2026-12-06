@@ -2,18 +2,18 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-//the room starts dark. When the switch is used, the lights flicker and come back
+
 public class RoomPower : MonoBehaviour
 {
-    public SpriteRenderer darkness; //a black sprite over the room
+    public SpriteRenderer darkness; 
     public float darkAlpha = 0.78f;
     public float litAlpha = 0.08f;
-    public SpriteRenderer[] glowingThings; //device, candles, door: dim until the power is back
+    public SpriteRenderer[] glowingThings; 
     public Color dimColor = new Color(0.45f, 0.4f, 0.45f, 1f);
-    public SpriteRenderer flash; //a white sprite for the flash of light
-    public ParticleSystem[] lightEffects; //candle embers that start with the power (lab 4)
+    public SpriteRenderer flash; 
+    public ParticleSystem[] lightEffects; 
 
-    // Start is called before the first frame update
+    
     void Start()
     {
         darkness.color = new Color(0, 0, 0, darkAlpha);
@@ -26,7 +26,7 @@ public class RoomPower : MonoBehaviour
 
     public IEnumerator PowerUp()
     {
-        //the lights flicker a few times (like the flicker in lab 6)
+        
         for (int i = 0; i < 5; i++)
         {
             if (i % 2 == 0)
@@ -40,7 +40,7 @@ public class RoomPower : MonoBehaviour
             yield return new WaitForSeconds(0.1f);
         }
 
-        //a flash, then everything lights up slowly (like the Lerp in lab 4)
+        
         float t = 0f;
         while (t < 1f)
         {

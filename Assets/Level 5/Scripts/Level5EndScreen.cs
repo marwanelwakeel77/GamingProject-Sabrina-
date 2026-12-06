@@ -5,18 +5,16 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
 
-//the End Screen scene of the game. Level 5 loads this scene after alex goes through the door (SceneManager.LoadScene like lab 7).
-//First the ending story, then THE END with the MAIN MENU button (like the buttons in lab 9)
 public class Level5EndScreen : MonoBehaviour
 {
-    public GameObject storyPanel; //dark panel with "THE CURSE IS BROKEN" and the story
+    public GameObject storyPanel; 
     public TextMeshProUGUI storyTitle;
     public TextMeshProUGUI storyText;
-    public GameObject buttons; //the MAIN MENU button
-    public TextMeshProUGUI messageText; //small message under the buttons
-    public Image fader; //black image on top of everything
+    public GameObject buttons; 
+    public TextMeshProUGUI messageText; 
+    public Image fader; 
     public float typingSpeed = 0.03f;
-    public string mainMenuScene = ""; //the name of the Main Menu scene in File > Build Settings (not made yet)
+    public string mainMenuScene = ""; 
     public AudioClip endingMusic;
     public AudioClip clickSound;
 
@@ -24,7 +22,6 @@ public class Level5EndScreen : MonoBehaviour
     private string story;
     private bool leaving = false;
 
-    // Start is called before the first frame update
     void Start()
     {
         title = storyTitle.text;
@@ -41,11 +38,11 @@ public class Level5EndScreen : MonoBehaviour
         storyPanel.SetActive(true);
         buttons.SetActive(false);
         AudioManager.Instance.musicSource.enabled = true;
-        AudioManager.Instance.PlayMusic(endingMusic); //like lab 7
+        AudioManager.Instance.PlayMusic(endingMusic); 
         StartCoroutine(Fade(1f, 0f));
         yield return new WaitForSeconds(0.8f);
 
-        foreach (char letter in title.ToCharArray()) //like TypeDialogue() in lab 9
+        foreach (char letter in title.ToCharArray()) 
         {
             storyTitle.text += letter;
             yield return new WaitForSeconds(typingSpeed * 2);
@@ -67,7 +64,7 @@ public class Level5EndScreen : MonoBehaviour
         yield return new WaitForSeconds(0.8f);
     }
 
-    //the black fader goes from one alpha to another in 0.8 seconds (Mathf.Lerp like lab 4)
+    //the black fader goes from one alpha to another in 0.8 seconds 
     IEnumerator Fade(float from, float to)
     {
         float t = 0f;
@@ -80,7 +77,6 @@ public class Level5EndScreen : MonoBehaviour
         fader.color = new Color(0, 0, 0, to);
     }
 
-    //linked to the OnClick() of the MAIN MENU button
     public void MainMenu()
     {
         if (leaving == true)
