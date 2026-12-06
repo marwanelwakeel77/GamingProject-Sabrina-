@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-//put this on each ? block on the big calendar (Calendar Panel)
+
 public class CalendarDateBlock : MonoBehaviour
 {
     private Image img;
@@ -18,7 +18,7 @@ public class CalendarDateBlock : MonoBehaviour
     }
 
     //called by the calendar when the player moves between the dates
-    //the "selected" animation turns the block dark gold (like the animations in lab 3)
+
     public void Select(bool isSelected)
     {
         anim.SetBool("isSelected", isSelected);
@@ -48,7 +48,6 @@ public class CalendarDateBlock : MonoBehaviour
     }
 
     //called when the time is up, so the date is hidden again
-    //(the Animator goes back to the solid block by itself when the panel is shown again)
     public void ResetBlock()
     {
         isBroken = false;

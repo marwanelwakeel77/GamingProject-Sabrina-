@@ -23,9 +23,8 @@ public class Level5Manager : MonoBehaviour
     public InventoryManager inventory; //the inventory of level 2
     public GameObject triangleIcon; //the Triangle Symbol icon in the inventory
     public GameObject moonIcon; //the Crescent Moon Symbol icon
-    public GameObject sunIcon; //the Sun Symbol icon
-    public bool giveAllSymbolsForTesting = true; //levels 3 and 4 are not made yet, so alex gets the moon and the sun here
-
+    public GameObject sunIcon; //the Sun Symbol icon //levels 3 and 4 are not made yet, so alex gets the moon and the sun here
+public bool giveAllSymbolsForTesting = false;
     public Level5Intro intro;
     public GhostController ghost;
     public SpikeTrap[] spikeTraps;
@@ -220,14 +219,11 @@ public class Level5Manager : MonoBehaviour
         PlaySound(deathSound);
         playerSR.color = new Color(1f, 0.35f, 0.35f, 1f); //alex turns red
 
-        faderText.text = reason + "\n\nBack to the Level 5 checkpoint...";
-        StartCoroutine(FadeToBlack());
-        yield return new WaitForSeconds(0.8f);
-        yield return new WaitForSeconds(1.8f);
+        
 
-        //loading the scene again resets everything in Level 5.
-        //the symbols come back to the inventory because PlayerStats keeps them in statics
-        SceneManager.LoadScene(levelName);
+        yield return new WaitForSeconds(2f);
+SceneManager.LoadScene(levelName);
+        
     }
 
     //Level 5 again from the beginning, with the start screen

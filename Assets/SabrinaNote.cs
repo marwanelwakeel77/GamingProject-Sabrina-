@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 //a note from Sabrina on the wall. When alex walks next to it, the message is typed on the screen
-//(like the NPC dialogue in lab 9, triggered with OnTriggerEnter2D)
+
 public class SabrinaNote : MonoBehaviour
 {
     public string message = "A note from Sabrina: Nobody leaves my classroom.";

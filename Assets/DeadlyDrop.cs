@@ -19,7 +19,7 @@ public class DeadlyDrop : MonoBehaviour
     {
         
     }
-    //when the player falls, the level manager respawns him (like the lake in lab 5)
+    //when the player falls, the level manager respawns him 
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.tag == "Player" && isDying == false)
@@ -28,9 +28,9 @@ public class DeadlyDrop : MonoBehaviour
             if (deathSound != null)
             {
                 isDying = true;
-                FindObjectOfType<PlayerStats>().healthBar.fillAmount = 0; //the health bar is empty (like lab 8)
-                AudioManager.Instance.musicSource.enabled = false; //the background music is turned off while the death sound plays (like sr.enabled in lab 6)
-                AudioManager.Instance.PlayMusicSFX(deathSound); //like the sounds in lab 7
+                FindObjectOfType<PlayerStats>().healthBar.fillAmount = 0; 
+                AudioManager.Instance.musicSource.enabled = false; 
+                AudioManager.Instance.PlayMusicSFX(deathSound); 
                 StartCoroutine(RespawnAfterDeath());
             }
             else

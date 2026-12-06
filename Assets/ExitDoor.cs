@@ -34,7 +34,7 @@ public class ExitDoor : MonoBehaviour
             {
                 playerNear = false; //so E can't be pressed again while the door is opening
                 interactText.SetActive(false);
-                doorAnim.SetBool("isOpen", true); //like the animations in lab 3
+                doorAnim.SetBool("isOpen", true); 
                 StartCoroutine(OpenAndLeave());
             }
             else if (PlayerStats.hasLibraryPermit == false)

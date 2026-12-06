@@ -2,8 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-//put this on the bookshelf. While alex stands in front of it, a book falls on him every 5 seconds
-//(the trigger works like the spawn point in lab 6 exercise 21, and Instantiate is used like the bullet in lab 9)
 public class FallingBooks : MonoBehaviour
 {
     public GameObject bookPrefab; //Assets/prefab/Falling Book

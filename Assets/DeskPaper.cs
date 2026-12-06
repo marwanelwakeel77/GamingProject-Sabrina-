@@ -38,7 +38,7 @@ public class DeskPaper : MonoBehaviour
     {
         paperOpen = true;
         paperScreen.SetActive(true);
-        AudioManager.Instance.PlayMusicSFX(paperSound); //like the sounds in lab 7
+        AudioManager.Instance.PlayMusicSFX(paperSound); 
         interactText.SetActive(false);
         playerRB.constraints = RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezePositionY; //freezing the player in place while reading
 

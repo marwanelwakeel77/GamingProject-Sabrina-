@@ -7,14 +7,14 @@ using TMPro;
 public class SafeKeypad : MonoBehaviour
 {
     public GameObject keypadPanel; //the safe panel with the number buttons
-    public TMP_InputField[] numberSlots; //the 7 boxes where the numbers are written, from left to right
+    public TMP_InputField[] numberSlots; //the 7 slots where the numbers are written, from left to right
     public TextMeshProUGUI wrongText; //red text: "Wrong passcode entered, try again"
     public GameObject permitIcon; //the Library Permit icon in the inventory
     public string password = "5152529"; //the 4 hidden dates: 5, 15, 25, 29
-    public GameObject interactText; //"Press E To Interact" in the Canvas
-    public GameObject collectText; //"Press E To Collect" in the Canvas
+    public GameObject interactText; //"Press E To Interact"  Canva
+    public GameObject collectText; //"Press E To Collect"  Canva
     public CalendarPuzzle requiredPuzzle; //the calendar must be solved first, because the passcode is the 4 dates
-    public GameObject solvePuzzleHint; //"Solve The Puzzle To Collect The Passcode." in the Canvas
+    public GameObject solvePuzzleHint; //"Solve The Puzzle To Collect The Passcode." in the Canva
 
     public AudioClip keypadSound; //when a button is pressed
     public AudioClip wrongSound; //wrong passcode
@@ -234,7 +234,7 @@ public class SafeKeypad : MonoBehaviour
         }
     }
 
-    //waits until the "Safe opened" message is read, then the player can collect the permit (like the delays in lab 9)
+    //waits until the "Safe opened" message is read, then the player can collect the permit 
     IEnumerator PermitAfterDelay()
     {
         //wait until the "Safe opened" message is gone from the screen
@@ -255,7 +255,7 @@ public class SafeKeypad : MonoBehaviour
     {
         permitTaken = true;
         collectText.SetActive(false);
-        AudioManager.Instance.PlayRandomSFX(pickupSound); //like the coin pickup in lab 7
+        AudioManager.Instance.PlayRandomSFX(pickupSound); 
         PlayerStats.hasLibraryPermit = true;
         FindObjectOfType<InventoryManager>().AddItem(permitIcon);
         FindObjectOfType<HintText>().ShowHint("You took the Library Permit.");

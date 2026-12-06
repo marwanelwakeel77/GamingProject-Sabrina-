@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-//the platform over the cursed pit (lab 5, optional exercise: RisingPlatform), but it moves on the x axis
+//the platform over the cursed pit, but it moves on the x axis
 public class MovingPlatform : MonoBehaviour
 {
     //platform will move continuously between these 2 points:

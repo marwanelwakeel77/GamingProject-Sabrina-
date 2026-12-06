@@ -11,7 +11,7 @@ public class LevelManager : MonoBehaviour
     public string levelName = "level 0"; //the scene that is loaded again when restartLevel is checked
     public bool clearLevel2Items = true; //level 2 loses its items when it restarts. Level 5 keeps the symbols
 
-    public static bool justRespawned = false; //static so it is still true after the level is loaded again (like the statics in lab 7)
+    public static bool justRespawned = false; //static so it is still true after the level is loaded again
 
     // Level 3: the three cipher pages, so they can be put back when the guard catches Alex
     public GameObject[] cipherPages;
@@ -39,7 +39,7 @@ public class LevelManager : MonoBehaviour
     {
         yield return new WaitForSeconds(4.2f);
         AudioManager.Instance.musicSource.enabled = true;
-        AudioManager.Instance.PlayMusic(AudioManager.Instance.overworldMusic); //like lab 7
+        AudioManager.Instance.PlayMusic(AudioManager.Instance.overworldMusic); //
     }
 
     // Update is called once per frame
@@ -77,7 +77,7 @@ public class LevelManager : MonoBehaviour
 
         if (respawnSound != null)
         {
-            AudioManager.Instance.musicSource.enabled = false; //the background music is turned off so the respawn sound is heard (like sr.enabled in lab 6)
+            AudioManager.Instance.musicSource.enabled = false; //the background music is turned off so the respawn sound is heard 
             AudioManager.Instance.PlayMusicSFX(respawnSound);
         }
 
@@ -90,7 +90,7 @@ public class LevelManager : MonoBehaviour
                 PlayerStats.hasLibraryPermit = false;
             }
             justRespawned = true; //the new level starts the music after the respawn sound
-            SceneManager.LoadScene(2); //load the level again from the beginning
+            SceneManager.LoadScene("GameOver"); //load the level again from the beginning
             return;
         }
 
