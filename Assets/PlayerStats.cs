@@ -108,9 +108,13 @@ public class PlayerStats : MonoBehaviour
             }
             else if (lives == 0 && health == 0)
             {
-                Debug.Log("Gameover");
+        
                 lastLevel = SceneManager.GetActiveScene().buildIndex;
-                SceneManager.LoadScene("GameOver");
+
+Debug.Log("PLAYER DIED IN: " + SceneManager.GetActiveScene().name);
+Debug.Log("SAVED LAST LEVEL INDEX: " + lastLevel);
+
+SceneManager.LoadScene("GameOver");
                 Destroy(this.gameObject);
             }
 

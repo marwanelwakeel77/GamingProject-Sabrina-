@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class FallingBooks : MonoBehaviour
+public class FallingBookslevel2 : MonoBehaviour
 {
     public GameObject bookPrefab; //Assets/prefab/Falling Book
     public Transform dropPoint; //the top of the bookshelf, where the books fall from

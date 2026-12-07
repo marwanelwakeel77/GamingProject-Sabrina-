@@ -998,7 +998,7 @@ MonoBehaviour:
   mainMenuScene: 0
   musicSource: {fileID: 1046686773}
   sfxSource: {fileID: 1046686772}
-  gameOverSound: {fileID: 8300000, guid: fc9415dbd8f942142a65b9e4059c9184, type: 3}
+  gameOverSound: {fileID: 0}
   clickSound: {fileID: 8300000, guid: a1e0aca143145c94c8ba6983990732f6, type: 3}
 --- !u!1 &1463153521
 GameObject:

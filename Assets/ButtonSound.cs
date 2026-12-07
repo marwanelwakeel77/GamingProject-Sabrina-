@@ -1,14 +1,31 @@
-using System.Collections;
-using System.Collections.Generic;
+
 using UnityEngine;
 
 public class ButtonSound : MonoBehaviour
 {
-    public AudioClip clickSound; //the X sound
+    public AudioClip clickSound;
 
-    //linked to the OnClick() of the button
     public void PlaySound()
     {
-        AudioManager.Instance.PlayMusicSFX(clickSound); 
+        if (AudioManager.Instance == null)
+        {
+            Debug.LogError("AudioManager Instance is NULL!");
+            return;
+        }
+
+        if (AudioManager.Instance.sfxSource == null)
+        {
+            Debug.LogError("SFX AudioSource is NOT assigned!");
+            return;
+        }
+
+        if (clickSound == null)
+        {
+            Debug.LogError("Click Sound is NOT assigned!");
+            return;
+        }
+
+        AudioManager.Instance.PlayMusicSFX(clickSound);
+        Debug.Log("Button Click Sound Played!");
     }
 }

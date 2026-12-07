@@ -1,3 +1,4 @@
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,17 +7,16 @@ using UnityEngine.SceneManagement;
 public class LevelManager : MonoBehaviour
 {
     public GameObject CurrentCheckpoint;
-    public AudioClip respawnSound; //only set in level 2, which has the Audio Manager
-    public bool restartLevel = false; //checked in level 2: when alex dies the whole level starts again
-    public string levelName = "level 0"; //the scene that is loaded again when restartLevel is checked
-    public bool clearLevel2Items = true; //level 2 loses its items when it restarts. Level 5 keeps the symbols
+    public AudioClip respawnSound;
+    public bool restartLevel = false;
+    public string levelName = "level 0";
+    public bool clearLevel2Items = true;
 
-    public static bool justRespawned = false; //static so it is still true after the level is loaded again
+    public static bool justRespawned = false;
 
-    // Level 3: the three cipher pages, so they can be put back when the guard catches Alex
+    // Level 3 cipher pages
     public GameObject[] cipherPages;
 
-    // Awake runs before every Start, so the inventory already sees these values when it fills its slots
     void Awake()
     {
         // Level 3 starts with no pages and no moon
@@ -26,7 +26,7 @@ public class LevelManager : MonoBehaviour
             PlayerStats.hasMoon = false;
         }
 
-        //alex just died, so the background music waits for the respawn sound to finish
+        // Music after respawn
         if (justRespawned == true)
         {
             justRespawned = false;
@@ -34,21 +34,17 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-    //the respawn sound is about 4 seconds, then the background music starts again
     IEnumerator MusicAfterRespawn()
     {
         yield return new WaitForSeconds(4.2f);
         AudioManager.Instance.musicSource.enabled = true;
-        AudioManager.Instance.PlayMusic(AudioManager.Instance.overworldMusic); //
+        AudioManager.Instance.PlayMusic(AudioManager.Instance.overworldMusic);
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
     }
-    //alex lost all his health. Level 2 (restartLevel checked) shows the Game Over screen,
-    //and its Retry button loads the level again, with alex back at the checkpoint
+
     public void LoseAllHealth()
     {
         if (restartLevel == true && Level5Manager.Instance == null)
@@ -58,17 +54,18 @@ public class LevelManager : MonoBehaviour
                 PlayerStats.hasTriangle = false;
                 PlayerStats.hasLibraryPermit = false;
             }
-            PlayerStats.lastLevel = SceneManager.GetActiveScene().buildIndex; //the level that Retry loads
+
+            PlayerStats.lastLevel = SceneManager.GetActiveScene().buildIndex;
             SceneManager.LoadScene("GameOver");
             return;
         }
 
-        RespawnPlayer(); //the other levels work like before
+        RespawnPlayer();
     }
 
     public void RespawnPlayer()
     {
-        //Level 5 has its own restart (death screen, then the whole level from the beginning)
+        // Level 5 has its own restart system
         if (Level5Manager.Instance != null)
         {
             Level5Manager.Instance.FailLevel("Alex has lost all his health...");
@@ -77,43 +74,49 @@ public class LevelManager : MonoBehaviour
 
         if (respawnSound != null)
         {
-            AudioManager.Instance.musicSource.enabled = false; //the background music is turned off so the respawn sound is heard 
+            AudioManager.Instance.musicSource.enabled = false;
             AudioManager.Instance.PlayMusicSFX(respawnSound);
         }
 
         if (restartLevel == true)
         {
-            //the items of this level are lost, and the calendar and the safe are not solved any more
+            // Clear Level 2 items
             if (clearLevel2Items == true)
             {
                 PlayerStats.hasTriangle = false;
                 PlayerStats.hasLibraryPermit = false;
             }
-            justRespawned = true; //the new level starts the music after the respawn sound
-            SceneManager.LoadScene("GameOver"); //load the level again from the beginning
+
+            // Save the current scene index for the Retry button
+            PlayerStats.lastLevel = SceneManager.GetActiveScene().buildIndex;
+
+            justRespawned = true;
+            SceneManager.LoadScene("GameOver");
             return;
         }
 
         if (CurrentCheckpoint != null)
         {
             PlayerController player = FindObjectOfType<PlayerController>();
-            player.transform.position=CurrentCheckpoint.transform.position;
-            player.GetComponent<Rigidbody2D>().velocity = Vector2.zero; //don't keep falling or running after respawning
+
+            player.transform.position = CurrentCheckpoint.transform.position;
+            player.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
         }
     }
 
-    // Level 3 rule: when the guard catches Alex, he loses every cipher page he collected
+    // Level 3: reset cipher pages
     public void ResetCipherPages()
     {
         PlayerStats.cipherPagesCollected = 0;
+
         InventoryManager inventory = FindObjectOfType<InventoryManager>();
 
         for (int i = 0; i < cipherPages.Length; i++)
         {
-            cipherPages[i].SetActive(true); //the page appears again in its hiding place
+            cipherPages[i].SetActive(true);
 
-            //and it is taken out of the inventory
             CipherPage page = cipherPages[i].GetComponent<CipherPage>();
+
             if (inventory != null && page != null && page.inventoryIcon != null)
                 inventory.RemoveItem(page.inventoryIcon);
         }

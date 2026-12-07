@@ -56,6 +56,7 @@ public class GameOverScreen : MonoBehaviour
             return;
 
         PlayClick();
+        Debug.Log("RETRY SCENE INDEX: " + PlayerStats.lastLevel);
         StopAllCoroutines();
         StartCoroutine(LeaveTo(PlayerStats.lastLevel));
     }
