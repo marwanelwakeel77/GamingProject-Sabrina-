@@ -100,7 +100,7 @@ public class PlayerStats : MonoBehaviour
 
             if (lives > 0 && health == 0)
             {
-                FindObjectOfType<LevelManager>().LoseAllHealth();
+                FindObjectOfType<Level4Manager>().LoseAllHealth();
                 health = 3;
                 if (healthBar != null)
                     healthBar.fillAmount = this.health/3f; //replenish the health bar so it's full again

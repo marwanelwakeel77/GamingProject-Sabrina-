@@ -19,7 +19,7 @@ public class CheckPoint : MonoBehaviour
     {
         if(other.tag=="Player")
         {
-            FindObjectOfType<LevelManager>().CurrentCheckpoint=this.gameObject;
+            FindObjectOfType<Level4Manager>().CurrentCheckpoint=this.gameObject;
         }
     }
 }
