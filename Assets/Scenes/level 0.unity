@@ -1138,6 +1138,9 @@ MonoBehaviour:
   maxX: 42.25917
   minY: -3.03
   maxY: 2.75
+  clampToLevelBounds: 0
+  levelBoundsMin: {x: 0, y: 0}
+  levelBoundsMax: {x: 0, y: 0}
 --- !u!1 &169872100
 GameObject:
   m_ObjectHideFlags: 0
@@ -63422,6 +63425,7 @@ MonoBehaviour:
   restartLevel: 1
   levelName: level 0
   clearLevel2Items: 1
+  cipherPages: []
 --- !u!114 &1871021094
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -65398,6 +65402,8 @@ MonoBehaviour:
   isImmune: 0
   immunityTime: 0
   immunityDuration: 1.5
+  pageCounter: {fileID: 0}
+  moonIcon: {fileID: 0}
 --- !u!4 &2054479893 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1676196046575342952, guid: e19e9a93db209744d812b9101bc28cea, type: 3}
