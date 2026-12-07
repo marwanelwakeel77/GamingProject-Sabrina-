@@ -2,23 +2,20 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+using UnityEngine.SceneManagement;
+
 public class LevelManager : MonoBehaviour
 {
     public GameObject CurrentCheckpoint;
 
-    // Start is called before the first frame update
-    void Start()
-    {
-        CurrentCheckpoint=null;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
     public void RespawnPlayer()
     {
-        FindObjectOfType<PlayerController>().transform.position=CurrentCheckpoint.transform.position;
+        if (CurrentCheckpoint == null) return;
+        FindObjectOfType<PlayerController>().transform.position = CurrentCheckpoint.transform.position;
+    }
+
+    public void NextLevel()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 }

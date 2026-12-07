@@ -2,42 +2,43 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
+
 public class KeyPickup : MonoBehaviour
 {
-    public KeyCode pickupKey = KeyCode.E;
-    public GameObject prompt;   // optional "Press E" hint
-
+    [SerializeField] private Inventory inventory;
     private bool playerInRange;
 
-    void Start()
+    private void Update()
     {
-        if (prompt != null) prompt.SetActive(false);
+        if (playerInRange && EPressed())
+        {
+            Sprite sprite = GetComponent<SpriteRenderer>().sprite;
+            if (inventory.AddItem(sprite))
+                Destroy(gameObject);
+        }
+        if (EPressed()) Debug.Log("E pressed, in range: " + playerInRange);
     }
 
-    void Update()
+    private bool EPressed()
     {
-        if (playerInRange && Input.GetKeyDown(pickupKey))
-        {
-            InventoryUI.Instance.AddKey();
-            Destroy(gameObject);
-        }
+#if ENABLE_INPUT_SYSTEM
+        return Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
+#else
+        return Input.GetKeyDown(KeyCode.E);
+#endif
     }
 
-    void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
-        {
-            playerInRange = true;
-            if (prompt != null) prompt.SetActive(true);
-        }
+        if (other.CompareTag("Player")) playerInRange = true;
+        Debug.Log("Touched by: " + other.name + ", tag: " + other.tag);
     }
 
-    void OnTriggerExit2D(Collider2D other)
+    private void OnTriggerExit2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
-        {
-            playerInRange = false;
-            if (prompt != null) prompt.SetActive(false);
-        }
+        if (other.CompareTag("Player")) playerInRange = false;
     }
 }

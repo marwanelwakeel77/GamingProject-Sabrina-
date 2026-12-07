@@ -15,7 +15,8 @@ public class PlayerStats : MonoBehaviour
     public float immunityTime=0f;
     public float immunityDuration=1.5f;
     public TextMeshProUGUI InventoryText;
-   
+    public Image healthBar;
+
 
 
 
@@ -59,6 +60,7 @@ public class PlayerStats : MonoBehaviour
     if (isImmune == false)
     {
         health = health - damage;
+        healthBar.fillAmount = this.health / 3f;
 
         if (health < 0)
             health = 0;
@@ -68,6 +70,7 @@ public class PlayerStats : MonoBehaviour
             FindObjectOfType<LevelManager>().RespawnPlayer();
             health = 3;
             lives--;
+            healthBar.fillAmount = this.health / 3f;
         }
         else if (lives == 0 && health == 0)
         {

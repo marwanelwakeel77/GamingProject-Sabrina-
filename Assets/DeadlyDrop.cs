@@ -4,26 +4,17 @@ using UnityEngine;
 
 public class DeadlyDrop : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    public int damage = 1;
 
-    // Update is called once per frame
-    void Update()
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        
-    }
-   void OnTriggerEnter2D(Collider2D other)
-{
-    Debug.Log("TRIGGER WORKING: " + other.name);
+        PlayerStats player = other.GetComponentInParent<PlayerStats>();
 
-    if (other.CompareTag("Player"))
-    {
-        Debug.Log("PLAYER DETECTED!");
+        if (player != null)
+        {
+            Debug.Log("TRAP HIT PLAYER!");
 
-        FindObjectOfType<LevelManager>().RespawnPlayer();
+            player.TakeDamage(damage);
+        }
     }
-}
 }
