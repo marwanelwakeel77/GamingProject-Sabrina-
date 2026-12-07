@@ -21,7 +21,7 @@ public class CameraZoom : MonoBehaviour
     {
         ScrollData = Input.GetAxis("Mouse ScrollWheel");
         TargetZoom=TargetZoom-ScrollData;
-        TargetZoom = Mathf.Clamp(TargetZoom, 3, 6);
+        TargetZoom = Mathf.Clamp(TargetZoom, 3, 8);
         Cam.orthographicSize = Mathf.Lerp(Cam.orthographicSize, TargetZoom, ZoomSpeed * Time.deltaTime);
     }
 }
