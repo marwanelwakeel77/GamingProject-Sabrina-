@@ -2,8 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-//the heart in the last part of the classroom. Alex jumps to touch it and gets 1 health back
-//(collected like the coins in lab 7, the red bar grows like in lab 8)
 public class HealthPickup : MonoBehaviour
 {
     public AudioClip pickupSound;

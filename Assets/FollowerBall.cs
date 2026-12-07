@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-//the cursed ball that follows alex (lab 6, exercise 22)
+//the cursed ball that follows alex
 public class FollowerBall : EnemyController
 {
     public Transform player;

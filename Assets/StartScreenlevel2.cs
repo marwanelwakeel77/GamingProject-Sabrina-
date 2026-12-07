@@ -6,7 +6,7 @@ using TMPro;
 
 // Put this on the Level Manager.
 // The Explore button calls StartLevel().
-public class StartScreen : MonoBehaviour
+public class StartScreenlevel2 : MonoBehaviour
 {
     public GameObject startScreen;
     public TextMeshProUGUI titleText;

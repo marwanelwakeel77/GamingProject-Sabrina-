@@ -183,7 +183,7 @@ public class CalendarPuzzle : MonoBehaviour
         }
 
         dateBlocks[selected].BreakBlock();
-        AudioManager.Instance.PlayMusicSFX(breakSound); //like the heart sound in lab 7
+        AudioManager.Instance.PlayMusicSFX(breakSound); 
         brokenCount++;
 
         //all 4 dates are revealed

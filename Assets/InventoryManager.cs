@@ -38,7 +38,7 @@ public class InventoryManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.H))
         {
-            inventoryOpen = !inventoryOpen; //if true turn to false, if false turn to true (like Flip in lab 6)
+            inventoryOpen = !inventoryOpen; //if true turn to false, if false turn to true 
             InventoryPanel.SetActive(inventoryOpen);
         }
     }

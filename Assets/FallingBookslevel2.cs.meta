@@ -3,7 +3,9 @@ guid: 89e4da92cff993e42b0aa08e5acb7f4e
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - bookPrefab: {fileID: 7114517839626381546, guid: 582240bdc71fb7d43a9a4b4b22755417, type: 3}
+  - dropPoint: {instanceID: 0}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

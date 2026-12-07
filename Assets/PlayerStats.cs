@@ -22,12 +22,12 @@ public class PlayerStats : MonoBehaviour
     public static bool hasMoon = false; //Crescent Moon Symbol from level 3, needed in level 5
     public static bool hasSun = false; //Sun Symbol from level 4, needed in level 5
 
-    // Level 3 collectibles. STATIC so their values stay with us (Lab 7)
+    // Level 3 collectibles. STATIC so their values stay with us 
     public static int cipherPagesCollected = 0;
 
     public static int lastLevel = 1;
 
-    // Level 3 HUD (Lab 8): drag the PageCount text and the MoonIcon image here
+    // Level 3 HUD: drag the PageCount text and the MoonIcon image here
     public TextMeshProUGUI pageCounter;
     public Image moonIcon;
 
@@ -76,7 +76,7 @@ public class PlayerStats : MonoBehaviour
             sr.enabled=!(sr.enabled);
         }
     }
-    // gives health back (heart pickup, Lab 7) and fills the health bar again (Lab 8)
+    // gives health back (heart pickup) and fills the health bar again 
     public void Heal(int amount)
     {
         health = health + amount;
@@ -108,9 +108,13 @@ public class PlayerStats : MonoBehaviour
             }
             else if (lives == 0 && health == 0)
             {
-                Debug.Log("Gameover");
+        
                 lastLevel = SceneManager.GetActiveScene().buildIndex;
-                SceneManager.LoadScene("GameOver");
+
+Debug.Log("PLAYER DIED IN: " + SceneManager.GetActiveScene().name);
+Debug.Log("SAVED LAST LEVEL INDEX: " + lastLevel);
+
+SceneManager.LoadScene("GameOver");
                 Destroy(this.gameObject);
             }
 

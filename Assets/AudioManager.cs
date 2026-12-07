@@ -4,20 +4,19 @@ using UnityEngine;
 
 public class AudioManager : MonoBehaviour
 {
-    //Why static? Bc whole game will have only 1 instance of AudioManager
+   
     public static AudioManager Instance;
 
-    public AudioSource musicSource; //source that plays background music
-    public AudioSource sfxSource; //source that plays sound effects
+    public AudioSource musicSource; // background music
+    public AudioSource sfxSource; // sound effects
 
-    // background music of this level (level 2: overworld music, level 3: library music)
+    // background music 
     public AudioClip overworldMusic;
 
-    public AudioClip[] variousSFX; //array of sound effects clips to keep things varied
-
+    public AudioClip[] variousSFX; 
     void Awake()
     {
-        //make sure the entire game only has one Audio Manager throughout
+        
         if (Instance == null)
         {
             Instance = this;
@@ -25,7 +24,7 @@ public class AudioManager : MonoBehaviour
         }
         else
         {
-            //a new level was loaded (for example level 2 -> level 3):
+            //a new level was loaded 
             //the Audio Manager we already have stays, but it plays this level's music
             if (overworldMusic != null && Instance.overworldMusic != overworldMusic)
             {
@@ -44,7 +43,7 @@ public class AudioManager : MonoBehaviour
         musicSource.Play();
     }
 
-    //Public in case another object needs to call for a specific sound effect to begin playing
+    
     public void PlayMusicSFX(AudioClip clip)
     {
         if (clip == null) return; //nothing assigned in the Inspector yet

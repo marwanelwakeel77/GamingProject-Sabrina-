@@ -21,7 +21,7 @@ public class WallPickup : MonoBehaviour
     void Update()
     {
         //the symbol can be collected any time, but not while the calendar is open,
-        //and not while the player also stands at the calendar before solving it (there E opens the calendar)
+        //and not while the player also stands at the calendar ,before solving it there E opens the calendar
         if (playerNear == true && requiredPuzzle.calendarOpen == false && (requiredPuzzle.isSolved == true || requiredPuzzle.playerNear == false))
         {
             collectText.SetActive(true);
@@ -40,7 +40,7 @@ public class WallPickup : MonoBehaviour
     void Collect()
     {
         collectText.SetActive(false);
-        AudioManager.Instance.PlayRandomSFX(pickupSound); //like the coin pickup in lab 7
+        AudioManager.Instance.PlayRandomSFX(pickupSound); 
         PlayerStats.hasTriangle = true; //saved for level 5
         FindObjectOfType<InventoryManager>().AddItem(inventoryIcon);
         FindObjectOfType<HintText>().ShowHint("You collected the Triangle Symbol.");

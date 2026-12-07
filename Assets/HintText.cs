@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
-//put this on an empty GameObject (Hint Manager), like the DialogueManager in lab 9
 public class HintText : MonoBehaviour
 {
     public TextMeshProUGUI textDisplay; //the text inside the frame

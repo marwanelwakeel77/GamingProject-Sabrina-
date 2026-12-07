@@ -25,7 +25,7 @@ public class CalendarDialogue : MonoBehaviour
         }
     }
 
-    //types the sentence letter by letter (like the dialogue in lab 9)
+    //types the sentence letter by letter 
     IEnumerator TypeDialogue()
     {
         textDisplay.text = "";

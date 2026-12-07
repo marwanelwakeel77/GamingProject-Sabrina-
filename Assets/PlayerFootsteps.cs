@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-//put this on alex, together with an Audio Source that has the walking sound (Loop checked, Play On Awake unchecked)
 public class PlayerFootsteps : MonoBehaviour
 {
     private AudioSource footsteps;
@@ -25,13 +24,13 @@ public class PlayerFootsteps : MonoBehaviour
         if (walking == true && soundOn == false)
         {
             footsteps.enabled = true;
-            footsteps.Play(); //like the audio sources in lab 7
+            footsteps.Play(); 
             soundOn = true;
         }
 
         if (walking == false && soundOn == true)
         {
-            footsteps.enabled = false; //turning the audio source off stops the sound (like sr.enabled in lab 6)
+            footsteps.enabled = false; //turning the audio source off stops the sound 
             soundOn = false;
         }
     }

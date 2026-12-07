@@ -1,30 +1,42 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
+using System.Collections;
+using UnityEngine;
 
 public class SpikeTrap : MonoBehaviour
 {
     public SpriteRenderer sr;
     public Sprite hiddenSprite;
     public Sprite sharpSprite;
-    public Collider2D spikeCollider; 
-    public float startDelay = 0f; 
+
+    public Collider2D spikeCollider;
+
+    public float startDelay = 0f;
     public float hiddenTime = 1.8f;
     public float sharpTime = 1.4f;
+
     public AudioClip spikeSound;
 
-    
+    private LevelManager levelManager;
+    private bool trapStarted = false;
+
     void Start()
     {
-        //both traps start hidden
+        levelManager = FindObjectOfType<LevelManager>();
+
+        // Start with hidden spikes
         sr.sprite = hiddenSprite;
         spikeCollider.enabled = false;
+
+        // Start automatically without waiting for another script
+        StartTrap();
     }
 
-    
     public void StartTrap()
     {
+        if (trapStarted)
+            return;
+
+        trapStarted = true;
         StartCoroutine(SpikesUpAndDown());
     }
 
@@ -32,26 +44,48 @@ public class SpikeTrap : MonoBehaviour
     {
         yield return new WaitForSeconds(startDelay);
 
-        while (Level5Manager.Instance.levelComplete == false)
+        while (true)
         {
-            
+            // Hidden spikes
             sr.sprite = hiddenSprite;
-            spikeCollider.enabled = false; 
+            spikeCollider.enabled = false;
+
             yield return new WaitForSeconds(hiddenTime);
 
-            
+            // Sharp spikes
             sr.sprite = sharpSprite;
             spikeCollider.enabled = true;
-            Level5Manager.Instance.PlaySound(spikeSound);
+
+            if (spikeSound != null)
+            {
+                AudioSource.PlayClipAtPoint(
+                    spikeSound,
+                    transform.position
+                );
+            }
+
             yield return new WaitForSeconds(sharpTime);
         }
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.tag == "Player")
+        if (other.CompareTag("Player"))
         {
-            Level5Manager.Instance.FailLevel("The spikes pierced Alex!");
+            if (levelManager != null)
+            {
+                levelManager.RespawnPlayer();
+            }
+            else
+            {
+                Debug.LogError("LevelManager not found in this scene!");
+            }
         }
+    }
+
+    void OnDisable()
+    {
+        StopAllCoroutines();
+        trapStarted = false;
     }
 }
