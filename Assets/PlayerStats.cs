@@ -16,6 +16,7 @@ public class PlayerStats : MonoBehaviour
     public bool isImmune=false;
     public float immunityTime=0f;
     public float immunityDuration=1.5f;
+    public TextMeshProUGUI InventoryText;
 
     public static bool hasTriangle = false; //Triangle Symbol from level 2, needed in level 5
     public static bool hasLibraryPermit = false; //needed to enter the library (level 3)

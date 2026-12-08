@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+
 public class LevelManager : MonoBehaviour
 {
     public GameObject CurrentCheckpoint;
@@ -133,5 +134,10 @@ public void LoseAllHealth()
             if (inventory != null && page != null && page.inventoryIcon != null)
                 inventory.RemoveItem(page.inventoryIcon);
         }
+    }
+
+    public void NextLevel()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 }

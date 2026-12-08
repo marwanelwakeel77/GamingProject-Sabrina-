@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
@@ -16,11 +15,26 @@ public class CameraFollow : MonoBehaviour
     public Vector2 levelBoundsMin;
     public Vector2 levelBoundsMax;
 
+    //underground levels: the camera keeps its starting height until alex goes underground
+    //(SetUnderground switches this on, or tick it in the Inspector)
+    public bool useUndergroundMode = false;
+    public float undergroundOffset = -8f;
+
+    private float startingY;
+    private bool inUnderground = false;
+
     private Camera cam;
 
     void Start()
     {
         cam = GetComponent<Camera>();
+        startingY = transform.position.y;
+    }
+
+    public void SetUnderground(bool value)
+    {
+        useUndergroundMode = true;
+        inUnderground = value;
     }
 
     void LateUpdate()
@@ -28,9 +42,18 @@ public class CameraFollow : MonoBehaviour
         if (Target == null)
             return;
 
+        float targetY = Target.position.y;
+
+        if (useUndergroundMode)
+        {
+            targetY = inUnderground
+                ? Target.position.y + undergroundOffset
+                : startingY;
+        }
+
         Vector3 targetPosition = new Vector3(
             Target.position.x,
-            Target.position.y,
+            targetY,
             -10f
         );
 
