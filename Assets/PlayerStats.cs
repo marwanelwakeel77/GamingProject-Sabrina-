@@ -101,7 +101,16 @@ public class PlayerStats : MonoBehaviour
 
             if (lives > 0 && health == 0)
             {
-                FindObjectOfType<LevelManager>().LoseAllHealth();
+                LevelManager levelManager = FindObjectOfType<LevelManager>();
+                if (levelManager != null)
+                    levelManager.LoseAllHealth();
+                else
+                {
+                    //level 4 has its own manager
+                    Level4Manager level4Manager = FindObjectOfType<Level4Manager>();
+                    if (level4Manager != null)
+                        level4Manager.LoseAllHealth();
+                }
                 health = 3;
                 if (healthBar != null)
                     healthBar.fillAmount = this.health/3f; //replenish the health bar so it's full again

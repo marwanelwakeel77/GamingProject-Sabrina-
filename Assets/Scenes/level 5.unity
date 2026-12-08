@@ -2012,7 +2012,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 13.55
+  m_fontSize: 14.9
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -12973,11 +12973,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CurrentCheckpoint: {fileID: 506574656}
-  respawnSound: {fileID: 0}
-  restartLevel: 1
-  levelName: level 5
-  clearLevel2Items: 0
-  cipherPages: []
 --- !u!4 &510214036
 Transform:
   m_ObjectHideFlags: 0
@@ -14143,7 +14138,7 @@ RectTransform:
   m_Children:
   - {fileID: 109985661}
   m_Father: {fileID: 1747109508}
-  m_RootOrder: 2
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -14829,7 +14824,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 50
   m_Sprite: {fileID: 21300000, guid: 9b55066dd63c52e44ba19a6e5a4f7ab1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0}
@@ -15233,7 +15228,7 @@ RectTransform:
   m_Children:
   - {fileID: 618316614}
   m_Father: {fileID: 1747109508}
-  m_RootOrder: 1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -30424,7 +30419,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 14.65
+  m_fontSize: 16.15
   m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -36364,7 +36359,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 30
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -42322,6 +42317,7 @@ MonoBehaviour:
   isImmune: 0
   immunityTime: 0
   immunityDuration: 1.5
+  InventoryText: {fileID: 0}
   pageCounter: {fileID: 0}
   moonIcon: {fileID: 0}
 --- !u!1 &1366839638
@@ -42409,7 +42405,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 17.25
+  m_fontSize: 19
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -42575,6 +42571,8 @@ MonoBehaviour:
   clampToLevelBounds: 0
   levelBoundsMin: {x: 0, y: 0}
   levelBoundsMax: {x: 0, y: 0}
+  useUndergroundMode: 0
+  undergroundOffset: -8
 --- !u!81 &1400317061
 AudioListener:
   m_ObjectHideFlags: 0
@@ -44532,11 +44530,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb0720579688b34489a79a76c203a4e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &1747109507 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5734226577923950301, guid: 9e3d7b697b209f54f877f245df672aac, type: 3}
-  m_PrefabInstance: {fileID: 1747109504}
-  m_PrefabAsset: {fileID: 0}
 --- !u!224 &1747109508 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4994374269842768230, guid: 9e3d7b697b209f54f877f245df672aac, type: 3}
@@ -44764,7 +44757,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7761166648396365372, guid: 72b52dabd6b54f249a8f1a22a12c8f0e, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 356.4784
+      value: 295.1295
       objectReference: {fileID: 0}
     - target: {fileID: 7761166648396365372, guid: 72b52dabd6b54f249a8f1a22a12c8f0e, type: 3}
       propertyPath: m_SizeDelta.y
@@ -44825,6 +44818,14 @@ PrefabInstance:
     - target: {fileID: 7761166648396365372, guid: 72b52dabd6b54f249a8f1a22a12c8f0e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7761166648670797759, guid: 72b52dabd6b54f249a8f1a22a12c8f0e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -100
+      objectReference: {fileID: 0}
+    - target: {fileID: 7761166648670797759, guid: 72b52dabd6b54f249a8f1a22a12c8f0e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 3.8841
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 72b52dabd6b54f249a8f1a22a12c8f0e, type: 3}
@@ -44962,7 +44963,7 @@ MonoBehaviour:
   playerShooting: {fileID: 1352848873}
   startPoint: {fileID: 543416161}
   inventory: {fileID: 1747109506}
-  triangleIcon: {fileID: 1747109507}
+  triangleIcon: {fileID: 0}
   moonIcon: {fileID: 832375637}
   sunIcon: {fileID: 672134398}
   giveAllSymbolsForTesting: 1
@@ -45520,7 +45521,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 31.05
+  m_fontSize: 34.25
   m_fontSizeBase: 54
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -45655,7 +45656,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 12.05
+  m_fontSize: 13.3
   m_fontSizeBase: 20
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -45969,7 +45970,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 2
   m_RenderMode: 0
   m_MeshDistribution: 0

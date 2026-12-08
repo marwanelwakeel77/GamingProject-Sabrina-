@@ -391,7 +391,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 309603728, guid: 2eef93c9d4a936046b7f27baad2f2660, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -492,7 +492,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 50f031549411fba4fb5e911a339abdcd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -932,11 +932,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 29
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &115597895 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5734226577923950301, guid: 9e3d7b697b209f54f877f245df672aac, type: 3}
-  m_PrefabInstance: {fileID: 5734226577812694170}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &158901115
 GameObject:
   m_ObjectHideFlags: 0
@@ -1142,6 +1137,8 @@ MonoBehaviour:
   clampToLevelBounds: 0
   levelBoundsMin: {x: 0, y: 0}
   levelBoundsMax: {x: 0, y: 0}
+  useUndergroundMode: 0
+  undergroundOffset: -8
 --- !u!1 &169872100
 GameObject:
   m_ObjectHideFlags: 0
@@ -1410,7 +1407,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: d854c636496e0c14f836a4aefcdd0650, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1837,7 +1834,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 20
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -8306,7 +8303,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: d2acb7274d109c7428d0071c9fa5d2bf, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -8662,7 +8659,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 50
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -13580,7 +13577,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 2
   m_Sprite: {fileID: 405334953, guid: 359e2cc155c0efa448ca191189e5019d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -14701,7 +14698,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 5727e44c1ff87aa43a9733af3a624653, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -15176,7 +15173,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 50
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -20640,7 +20637,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 8d90cf8e5bb910f498e9a6948992e58c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -20683,7 +20680,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   requiredPuzzle: {fileID: 1941262646}
-  inventoryIcon: {fileID: 115597895}
+  inventoryIcon: {fileID: 0}
   pickupSound: {fileID: 8300000, guid: 32c5653675a12f542822fccfee2edd5b, type: 3}
   collectText: {fileID: 158901115}
 --- !u!61 &553121507
@@ -21433,7 +21430,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 50
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -26332,6 +26329,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   deathSound: {fileID: 8300000, guid: fc9415dbd8f942142a65b9e4059c9184, type: 3}
+  damage: 0
 --- !u!61 &620828629
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -26750,7 +26748,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 073c54c0c50e88b4d90bdf4ce11f13e5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -27301,7 +27299,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 86f4dbd077966d44ba74aa118b5afee5, type: 3}
   m_Color: {r: 0.45, g: 0.6, b: 1, a: 0.35}
@@ -27640,7 +27638,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 2eef93c9d4a936046b7f27baad2f2660, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -29232,7 +29230,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 50
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -35250,7 +35248,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 4c0821b6fd372d047b6c13e8e8544c2e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -35793,7 +35791,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 50
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -40808,7 +40806,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 6880d31ef116b54439f2d2dea5a1f61a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -42065,7 +42063,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: f53a3df37332d5745be015df6f403e42, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -42128,6 +42126,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   deathSound: {fileID: 8300000, guid: fc9415dbd8f942142a65b9e4059c9184, type: 3}
+  damage: 0
 --- !u!1 &1189556581
 GameObject:
   m_ObjectHideFlags: 0
@@ -43120,7 +43119,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 20
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -48064,7 +48063,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: 21e56611facf8e843bd09fb4deb07af4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -49266,7 +49265,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 2d1e0ca63a541994883be9ca1654a71f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -49741,7 +49740,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 50
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -55045,7 +55044,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 20
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -60920,7 +60919,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 8d90cf8e5bb910f498e9a6948992e58c, type: 3}
   m_Color: {r: 1, g: 0.85, b: 0.3, a: 0.5}
@@ -61068,7 +61067,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 1169ea005092e07428fc798350c6d43b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -61246,7 +61245,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 6
   m_Sprite: {fileID: 4606908045521496030, guid: b27d54b4284cc2041a8b3d64388e844a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -61678,7 +61677,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 6
   m_Sprite: {fileID: 4606908045521496030, guid: b27d54b4284cc2041a8b3d64388e844a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -62949,7 +62948,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 76090ed3b523b3e4f99bd27e832a0cef, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -63413,6 +63412,7 @@ GameObject:
   - component: {fileID: 1871021091}
   - component: {fileID: 1871021093}
   - component: {fileID: 1871021094}
+  - component: {fileID: 1871021095}
   m_Layer: 0
   m_Name: Level Manager
   m_TagString: Untagged
@@ -63448,11 +63448,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CurrentCheckpoint: {fileID: 1194512903}
-  respawnSound: {fileID: 8300000, guid: 6d7c52f6431aa1c44944a7af088534fd, type: 3}
-  restartLevel: 1
-  levelName: level 0
-  clearLevel2Items: 1
-  cipherPages: []
 --- !u!114 &1871021094
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63474,6 +63469,24 @@ MonoBehaviour:
   ball: {fileID: 3327396107848197661}
   entranceDoor: {fileID: 577297464}
   typingSound: {fileID: 8300000, guid: 55e1ece6c37dfeb4fa00426d1ff96ccf, type: 3}
+--- !u!114 &1871021095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1871021090}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a779f85efe1da2741a52c65c307ab6e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CurrentCheckpoint: {fileID: 1194512903}
+  respawnSound: {fileID: 0}
+  restartLevel: 1
+  levelName: level 0
+  clearLevel2Items: 1
+  cipherPages: []
 --- !u!1 &1872793378
 GameObject:
   m_ObjectHideFlags: 0
@@ -63946,6 +63959,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Spike Trap
       objectReference: {fileID: 0}
+    - target: {fileID: 8227734297645814043, guid: eec85b7d2fc38fb4bb9acc68fa54b287, type: 3}
+      propertyPath: m_Size.y
+      value: 0.6610664
+      objectReference: {fileID: 0}
+    - target: {fileID: 8227734297645814043, guid: eec85b7d2fc38fb4bb9acc68fa54b287, type: 3}
+      propertyPath: m_Offset.y
+      value: 1.2197273
+      objectReference: {fileID: 0}
     - target: {fileID: 8256576583470193048, guid: eec85b7d2fc38fb4bb9acc68fa54b287, type: 3}
       propertyPath: spikeSound
       value: 
@@ -64332,7 +64353,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 4b02b2bb4b050bf458fb15cc594edaf8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -65510,6 +65531,7 @@ MonoBehaviour:
   isImmune: 0
   immunityTime: 0
   immunityDuration: 1.5
+  InventoryText: {fileID: 0}
   pageCounter: {fileID: 0}
   moonIcon: {fileID: 0}
 --- !u!4 &2054479893 stripped
@@ -65970,7 +65992,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 309603728, guid: 2eef93c9d4a936046b7f27baad2f2660, type: 3}
   m_Color: {r: 1, g: 0.85, b: 0.3, a: 0.5}
@@ -66328,7 +66350,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: -979315883, guid: 740eb1ea51e02dc4182ff90f7767cde3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -66380,7 +66402,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: -979315883, guid: 740eb1ea51e02dc4182ff90f7767cde3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -66432,7 +66454,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: -979315883, guid: 740eb1ea51e02dc4182ff90f7767cde3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -66924,7 +66946,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 51271107
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: -979315883, guid: 740eb1ea51e02dc4182ff90f7767cde3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

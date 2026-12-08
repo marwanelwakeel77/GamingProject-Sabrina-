@@ -284,7 +284,7 @@ public class SecurityGuardPatrol : EnemyController
         }
     }
 
-    IEnumerator CatchPlayer()
+IEnumerator CatchPlayer()
     {
         catching = true;
         chasing = false;
@@ -302,8 +302,19 @@ public class SecurityGuardPatrol : EnemyController
         yield return new WaitForSeconds(fadeTime);
 
         LevelManager levelManager = FindObjectOfType<LevelManager>();
-        levelManager.RespawnPlayer();
-        levelManager.ResetCipherPages();
+        if (levelManager != null)
+        {
+            levelManager.RespawnPlayer();
+            levelManager.ResetCipherPages();
+        }
+        else
+        {
+            Level4Manager level4Manager = FindObjectOfType<Level4Manager>();
+            if (level4Manager != null)
+                level4Manager.RespawnPlayer();
+            else
+                Debug.LogError("SecurityGuardPatrol: no LevelManager or Level4Manager in this scene");
+        }
 
         BookMechanism mechanism = FindObjectOfType<BookMechanism>();
         if (mechanism != null)

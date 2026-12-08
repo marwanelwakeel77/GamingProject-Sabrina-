@@ -119,14 +119,20 @@ public void LoseAllHealth()
     }
 
     // Level 3: reset cipher pages
-    public void ResetCipherPages()
+public void ResetCipherPages()
     {
         PlayerStats.cipherPagesCollected = 0;
+
+        if (cipherPages == null)
+            return;
 
         InventoryManager inventory = FindObjectOfType<InventoryManager>();
 
         for (int i = 0; i < cipherPages.Length; i++)
         {
+            if (cipherPages[i] == null)
+                continue;
+
             cipherPages[i].SetActive(true);
 
             CipherPage page = cipherPages[i].GetComponent<CipherPage>();

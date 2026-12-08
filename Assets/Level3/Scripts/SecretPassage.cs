@@ -19,7 +19,7 @@ public class SecretPassage : MonoBehaviour
 
     public GameObject levelCompletePanel; //old end panel, it stays hidden now
 
-    public string nextScene = "level 5"; //must be in File > Build Settings
+    public string nextScene = "level 4"; //must be in File > Build Settings
     public float fadeTime = 1f;
 
     public AudioClip openSound;

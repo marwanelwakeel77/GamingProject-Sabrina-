@@ -38,16 +38,33 @@ public class DeadlyDrop : MonoBehaviour
             }
             else
             {
-                FindObjectOfType<LevelManager>().LoseAllHealth();
+                LoseHealthViaManager();
             }
         }
     }
 
     //wait until the death sound is heard, then respawn (the respawn sound plays in the level manager)
-    IEnumerator RespawnAfterDeath()
+IEnumerator RespawnAfterDeath()
     {
         yield return new WaitForSeconds(2.5f);
         isDying = false;
-        FindObjectOfType<LevelManager>().LoseAllHealth();
+        LoseHealthViaManager();
+    }
+
+
+void LoseHealthViaManager()
+    {
+        LevelManager levelManager = FindObjectOfType<LevelManager>();
+        if (levelManager != null)
+        {
+            levelManager.LoseAllHealth();
+            return;
+        }
+
+        Level4Manager level4Manager = FindObjectOfType<Level4Manager>();
+        if (level4Manager != null)
+            level4Manager.LoseAllHealth();
+        else
+            Debug.LogError("DeadlyDrop: no LevelManager or Level4Manager in this scene");
     }
 }
